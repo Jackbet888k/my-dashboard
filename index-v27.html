@@ -1,0 +1,4247 @@
+<!DOCTYPE html>
+<html lang="th" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0a0b14" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link id="dynamic-pwa-manifest" rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22iService%20Pro%22%7D" />
+  <title>นินจา สมาร์ทโฟน — iService Pro v27</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Noto Sans Thai', 'Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Noto Sans Thai', 'monospace'],
+          },
+          colors: {
+            voidBg: '#0a0b14',
+            statusStrip: '#07080f',
+            cardSurface: '#121422',
+            cardElevated: '#191c2e',
+            accentPurple: '#8b5cf6',
+            accentCash: '#22c55e',
+            accentTransfer: '#3b82f6',
+            accentShop: '#f97316',
+          },
+          boxShadow: {
+            heroGlow: '0 20px 42px -12px rgba(168, 36, 138, 0.42)',
+            dockGlow: '0 -10px 30px rgba(0, 0, 0, 0.55)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Noto Sans Thai', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    .hero-gradient {
+      background:
+        radial-gradient(120% 100% at 10% 0%, rgba(217, 70, 239, 0.34) 0%, rgba(217, 70, 239, 0) 55%),
+        radial-gradient(100% 90% at 95% 100%, rgba(56, 189, 248, 0.28) 0%, rgba(56, 189, 248, 0) 58%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(168, 85, 247, 0.12) 45%, rgba(255, 255, 255, 0.06) 100%);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        0 20px 44px -12px rgba(0, 0, 0, 0.55),
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.12),
+        inset 0 0 28px rgba(255, 255, 255, 0.06);
+    }
+
+    .liquid-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(28px);
+      pointer-events: none;
+      opacity: 0.7;
+      animation: liquidFloat 8s ease-in-out infinite alternate;
+    }
+
+    .liquid-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        115deg,
+        rgba(255, 255, 255, 0.26) 0%,
+        rgba(255, 255, 255, 0.06) 28%,
+        rgba(255, 255, 255, 0) 52%,
+        rgba(255, 255, 255, 0.1) 100%
+      );
+    }
+
+    @keyframes liquidFloat {
+      0% { transform: translate(0px, 0px) scale(1); }
+      100% { transform: translate(-12px, 10px) scale(1.08); }
+    }
+
+    .glass-pill {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes sheetUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .animate-sheet-up {
+      animation: sheetUp 0.2s ease-out forwards;
+    }
+
+    .thermal-80mm-preview {
+      width: 100%;
+      max-width: 80mm;
+      margin: 0 auto;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Noto Sans Thai', 'JetBrains Mono', monospace;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    @media print {
+      @page {
+        margin: 0;
+        size: 80mm auto;
+      }
+
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        width: 80mm !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      #print-output-zone {
+        display: block !important;
+        position: static !important;
+        width: 80mm !important;
+        max-width: 80mm !important;
+        margin: 0 !important;
+        padding: 2mm !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        font-size: 10px !important;
+        line-height: 1.28 !important;
+      }
+
+      #print-output-zone * {
+        visibility: visible !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+    }
+
+    .glass-surface-polish {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    @keyframes pinShake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+    .pin-shake {
+      animation: pinShake 0.35s ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-voidBg text-slate-100 antialiased selection:bg-fuchsia-500/30 selection:text-fuchsia-200 min-h-screen">
+  <!-- PIN LOCK SCREEN -->
+  <div id="pin-lock-screen" class="no-print fixed inset-0 z-[100] bg-voidBg flex flex-col items-center justify-center p-6 select-none">
+    <div class="w-full max-w-xs flex flex-col items-center space-y-6">
+      <!-- Lock Header (no shop name) -->
+      <div class="text-center space-y-1.5">
+        <div class="w-16 h-16 mx-auto rounded-2xl hero-gradient flex items-center justify-center shadow-heroGlow text-3xl">
+          🔐
+        </div>
+        <h1 class="text-lg font-extrabold text-white tracking-tight pt-1">เข้าสู่ระบบ</h1>
+        <p id="pin-subtitle" class="text-xs text-slate-400">กรุณาใส่รหัส PIN 4 หลักเพื่อเข้าใช้งาน</p>
+      </div>
+
+      <!-- PIN Dots -->
+      <div id="pin-dots-container" class="flex items-center justify-center gap-4 py-2">
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all duration-150"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all duration-150"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all duration-150"></span>
+        <span class="pin-dot w-4 h-4 rounded-full border-2 border-slate-600 transition-all duration-150"></span>
+      </div>
+
+      <!-- Error / Info Message -->
+      <div id="pin-message" class="h-4 text-xs font-bold text-rose-400 text-center"></div>
+
+      <!-- Numeric Keypad -->
+      <div class="grid grid-cols-3 gap-3.5 w-full max-w-[260px]">
+        <button type="button" onclick="pinPress('1')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">1</button>
+        <button type="button" onclick="pinPress('2')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">2</button>
+        <button type="button" onclick="pinPress('3')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">3</button>
+        <button type="button" onclick="pinPress('4')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">4</button>
+        <button type="button" onclick="pinPress('5')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">5</button>
+        <button type="button" onclick="pinPress('6')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">6</button>
+        <button type="button" onclick="pinPress('7')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">7</button>
+        <button type="button" onclick="pinPress('8')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">8</button>
+        <button type="button" onclick="pinPress('9')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">9</button>
+        <button type="button" onclick="pinClear()" class="h-16 rounded-2xl bg-cardSurface/50 border border-white/5 text-xs font-bold text-slate-400 hover:text-white hover:bg-cardElevated active:scale-95 transition">ล้าง</button>
+        <button type="button" onclick="pinPress('0')" class="h-16 rounded-2xl bg-cardSurface border border-white/10 text-2xl font-bold text-white hover:bg-cardElevated active:scale-95 transition">0</button>
+        <button type="button" onclick="pinBackspace()" class="h-16 rounded-2xl bg-cardSurface/50 border border-white/5 text-xl font-bold text-slate-300 hover:text-white hover:bg-cardElevated active:scale-95 transition">⌫</button>
+      </div>
+
+      <button
+        type="button"
+        onclick="openResetPinModal()"
+        class="text-[11.5px] font-semibold text-indigo-300 hover:text-indigo-200 underline underline-offset-4 pt-1 transition active:scale-95"
+      >
+        ลืมรหัส PIN? รีเซ็ตด้วยเบอร์โทรศัพท์
+      </button>
+    </div>
+  </div>
+
+  <!-- RESET PIN MODAL -->
+  <div id="reset-pin-modal" class="no-print fixed inset-0 z-[110] hidden items-center justify-center bg-black/80 backdrop-blur-xs p-4">
+    <div class="w-full max-w-xs rounded-[26px] bg-cardSurface border border-white/10 p-5 shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <div class="text-2xl">📱</div>
+        <h2 class="text-base font-extrabold text-white">รีเซ็ตรหัส PIN</h2>
+        <p class="text-[11.5px] text-slate-400">กรอกเบอร์โทรศัพท์ที่ลงทะเบียนไว้เพื่อรีเซ็ตกลับเป็นรหัสเริ่มต้น</p>
+      </div>
+      <div class="space-y-2.5">
+        <input
+          type="tel"
+          inputmode="numeric"
+          id="reset-pin-phone-input"
+          placeholder="กรอกเบอร์โทรศัพท์"
+          class="w-full px-3 py-2.5 rounded-xl text-sm bg-cardElevated border border-white/10 text-white text-center font-mono tracking-wider focus:outline-none focus:border-purple-400"
+        />
+        <div id="reset-pin-error" class="text-[11px] font-bold text-rose-400 text-center min-h-[16px]"></div>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button
+          type="button"
+          onclick="closeResetPinModal()"
+          class="py-2.5 rounded-xl text-xs font-bold bg-cardElevated text-slate-300 hover:text-white transition"
+        >
+          ยกเลิก
+        </button>
+        <button
+          type="button"
+          onclick="confirmResetPin()"
+          class="py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:brightness-110 transition active:scale-95"
+        >
+          ยืนยันรีเซ็ต
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Top Status Strip (#07080f) -->
+  <div class="no-print bg-statusStrip border-b border-white/5 text-[11px] text-slate-400">
+    <div class="mx-auto max-w-md px-4 py-1.5 flex items-center justify-between">
+      <span class="font-medium tracking-wide">iService Pro v27</span>
+      <span id="live-clock" class="font-mono text-slate-300"></span>
+    </div>
+  </div>
+
+  <!-- Main Mobile-First Application Shell -->
+  <div id="app-shell" class="no-print mx-auto max-w-md min-h-screen flex flex-col justify-between relative bg-voidBg text-slate-100 transition-colors duration-200">
+    <main class="px-4 pt-4 pb-28 space-y-5">
+      <!-- 1. TOP HEADER -->
+      <header class="space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="shrink-0">
+            <h1 id="header-shop-name" class="text-[17px] leading-[1.2] font-extrabold tracking-tight text-white whitespace-nowrap">
+              นินจา สมาร์ทโฟน
+            </h1>
+          </div>
+          <div class="flex items-center gap-1.5 mt-0.5 flex-wrap justify-end">
+            <button
+              type="button"
+              onclick="openDailyReportModal()"
+              title="สรุปยอดรายวัน (ดูย้อนหลังได้)"
+              class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-cardSurface text-amber-300 border border-amber-500/30 hover:bg-cardElevated transition active:scale-95 flex items-center gap-1"
+            >
+              <span>📅</span>
+              <span>สรุปวันต่อวัน</span>
+            </button>
+            <button
+              type="button"
+              onclick="openRepairHistoryModal()"
+              title="ประวัติลูกค้าที่มาซ่อม"
+              class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-cardSurface text-fuchsia-300 border border-fuchsia-500/30 hover:bg-cardElevated transition active:scale-95 flex items-center gap-1"
+            >
+              <span>📋</span>
+              <span>ประวัติซ่อม</span>
+            </button>
+            <button
+              type="button"
+              onclick="openStockModal()"
+              title="จัดการสต๊อกสินค้าและอะไหล่"
+              class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-cardSurface text-cyan-300 border border-cyan-500/30 hover:bg-cardElevated transition active:scale-95 flex items-center gap-1"
+            >
+              <span>📦</span>
+              <span>สต๊อกสินค้า</span>
+            </button>
+            <button
+              type="button"
+              onclick="openBackupModal()"
+              title="สำรองและกู้คืนข้อมูล"
+              class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-cardSurface text-emerald-300 border border-emerald-500/30 hover:bg-cardElevated transition active:scale-95 flex items-center gap-1"
+            >
+              <span>💾</span>
+              <span>สำรอง</span>
+            </button>
+            <button
+              type="button"
+              onclick="lockApp()"
+              title="ล็อคหน้าจอ"
+              class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-cardSurface text-indigo-300 border border-indigo-500/30 hover:bg-cardElevated transition active:scale-95 flex items-center gap-1"
+            >
+              <span>🔒</span>
+              <span>ล็อค</span>
+            </button>
+            <button
+              type="button"
+              onclick="resetAppData()"
+              title="รีเซ็ตข้อมูลตัวอย่าง"
+              class="px-2.5 py-1.5 rounded-xl text-[11px] font-semibold bg-cardSurface text-slate-300 border border-slate-700/70 hover:bg-cardElevated transition active:scale-95"
+            >
+              รีเซ็ต
+            </button>
+          </div>
+        </div>
+
+        <!-- Status Pill ("✓ คลาวด์") + Grid Icon + Theme Toggle + Profile Icon -->
+        <div class="flex items-center justify-between pt-0.5">
+          <button
+            type="button"
+            onclick="toggleCloudSync()"
+            id="cloud-status-btn"
+            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#0d2418] text-[#22c55e] border border-[#22c55e]/35 shadow-sm transition active:scale-95"
+          >
+            <span class="font-extrabold">✓</span>
+            <span id="cloud-dot" class="w-2 h-2 rounded-full bg-[#22c55e] inline-block"></span>
+            <span id="cloud-text">คลาวด์</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            <!-- Grid Icon -->
+            <button
+              type="button"
+              onclick="selectTab('home')"
+              aria-label="หน้าหลัก"
+              class="w-9 h-9 rounded-full flex items-center justify-center bg-indigo-950/90 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-900 transition active:scale-95"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                <rect x="14" y="14" width="7" height="7" rx="1.5" />
+              </svg>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button
+              type="button"
+              onclick="toggleThemeMode()"
+              id="theme-btn"
+              aria-label="สลับโหมดสว่าง/มืด"
+              class="w-9 h-9 rounded-full flex items-center justify-center bg-cardElevated text-[#f59e0b] border border-slate-700/80 hover:border-[#f59e0b]/50 transition active:scale-95"
+            >
+              <svg id="icon-sun" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+              <svg id="icon-sun-dark" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+              </svg>
+            </button>
+
+            <!-- Profile / Admin Settings Icon -->
+            <button
+              type="button"
+              onclick="openAdminModal()"
+              id="header-profile-btn"
+              title="ตั้งค่าแอดมิน / ข้อมูลร้าน & โลโก้"
+              aria-label="ตั้งค่าแอดมิน"
+              class="w-9 h-9 rounded-full flex items-center justify-center bg-indigo-100 text-indigo-700 border border-indigo-300/70 shadow-sm hover:scale-105 transition active:scale-95 overflow-hidden"
+            >
+              <img id="header-logo-img" src="" alt="โลโก้ร้าน" class="w-full h-full object-cover hidden" />
+              <svg id="header-profile-svg" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v1.2c0 .7.5 1.2 1.2 1.2h16.8c.7 0 1.2-.5 1.2-1.2v-1.2c0-3.2-6.4-4.8-9.6-4.8z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <!-- Live Weather Widget (Mueang Loei - Open-Meteo API) -->
+        <button
+          type="button"
+          onclick="fetchLiveWeather(true)"
+          id="weather-widget"
+          title="แตะเพื่ออัปเดตสภาพอากาศล่าสุด"
+          class="w-full flex items-center justify-between px-3.5 py-2 rounded-2xl bg-cardSurface/90 border border-white/10 hover:border-sky-400/40 transition active:scale-[0.99] text-left"
+        >
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span id="weather-icon" class="text-xl leading-none shrink-0">🌤️</span>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11.5px] font-extrabold text-white truncate">อ.เมืองเลย</span>
+                <span id="weather-cond" class="text-[10.5px] text-sky-300 font-semibold truncate">กำลังโหลด...</span>
+              </div>
+              <div id="weather-updated" class="text-[9.5px] text-slate-400">ข้อมูลเรียลไทม์ • แตะเพื่อรีเฟรช</div>
+            </div>
+          </div>
+          <div class="text-right shrink-0 pl-2">
+            <div id="weather-temp" class="text-[16px] font-extrabold text-white font-mono leading-none">--°C</div>
+            <div id="weather-wind" class="text-[9.5px] text-slate-400 mt-0.5">ลม -- กม./ชม.</div>
+          </div>
+        </button>
+      </header>
+
+      <!-- 2. HERO SUMMARY CARD (Liquid Glass) -->
+      <section aria-label="สรุปยอดรายรับทั้งหมดวันนี้" class="hero-gradient rounded-[28px] p-5 text-white relative overflow-hidden">
+        <div class="liquid-orb -right-10 -top-12 w-44 h-44 bg-fuchsia-400/45"></div>
+        <div class="liquid-orb -left-10 -bottom-12 w-40 h-40 bg-sky-400/35" style="animation-delay: -3s;"></div>
+        <div class="liquid-sheen"></div>
+
+        <div class="flex items-center justify-between gap-2 relative z-10">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full glass-pill flex items-center justify-center text-xs text-[#f59e0b]">
+              ★
+            </span>
+            <span class="text-[13.5px] font-semibold tracking-wide text-white/95">
+              ยอดรายรับทั้งหมดวันนี้
+            </span>
+          </div>
+          <span id="hero-badge" class="glass-pill px-2.5 py-1 rounded-full text-[11px] font-bold text-white/95">
+            0% วันนี้
+          </span>
+        </div>
+
+        <div class="mt-4 relative z-10 flex items-end justify-between gap-2">
+          <div>
+            <div id="hero-revenue" class="text-[36px] leading-none font-extrabold tracking-tight text-white">
+              ฿0.00
+            </div>
+
+          </div>
+          <button
+            type="button"
+            onclick="openDailySummaryPrint(getTodayDateKey())"
+            class="glass-pill px-3 py-1.5 rounded-xl text-[11px] font-bold text-white hover:bg-white/25 transition active:scale-95 flex items-center gap-1"
+          >
+            <span>🖨️</span>
+            <span>พิมพ์สรุป</span>
+          </button>
+        </div>
+
+        <div class="my-4 h-px bg-white/15 relative z-10"></div>
+
+        <!-- 3-Column Counter Strip: งานซ่อม | ยอดขาย | จำนำ -->
+        <div class="grid grid-cols-3 text-center relative z-10 divide-x divide-white/15">
+          <button type="button" onclick="openRepairHistoryModal()" title="ดูประวัติลูกค้าที่มาซ่อม" class="px-1 py-0.5 hover:bg-white/5 rounded-lg transition">
+            <div class="text-[11.5px] font-medium text-white/80">งานซ่อม</div>
+            <div id="count-repairs" class="mt-1 text-[17px] font-extrabold text-white">0</div>
+          </button>
+          <button type="button" onclick="openActionModal('pos')" class="px-1 py-0.5 hover:bg-white/5 rounded-lg transition">
+            <div class="text-[11.5px] font-medium text-white/80">ยอดขาย</div>
+            <div id="count-sales" class="mt-1 text-[17px] font-extrabold text-white">0</div>
+          </button>
+          <button type="button" onclick="openActionModal('pawn')" class="px-1 py-0.5 hover:bg-white/5 rounded-lg transition">
+            <div class="text-[11.5px] font-medium text-white/80">จำนำ</div>
+            <div id="count-pawns" class="mt-1 text-[17px] font-extrabold text-white">0</div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. 4-COLUMN QUICK ACTION GRID -->
+      <section aria-label="เมนูด่วน" class="grid grid-cols-4 gap-2.5">
+        <button
+          type="button"
+          onclick="openActionModal('repair')"
+          class="group flex flex-col items-center justify-center py-3 px-1.5 rounded-[20px] bg-cardSurface border border-white/5 hover:border-purple-400/50 transition active:scale-95 shadow-sm"
+        >
+          <span class="w-10 h-10 rounded-full bg-purple-950/90 text-purple-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+            </svg>
+          </span>
+          <span class="text-[11.5px] font-bold text-slate-200 leading-tight text-center">รับงานซ่อม</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openActionModal('pos')"
+          class="group flex flex-col items-center justify-center py-3 px-1.5 rounded-[20px] bg-cardSurface border border-white/5 hover:border-pink-400/50 transition active:scale-95 shadow-sm"
+        >
+          <span class="w-10 h-10 rounded-full bg-pink-950/85 text-pink-400 flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+          </span>
+          <span class="text-[11.5px] font-bold text-slate-200 leading-tight text-center">ขาย POS</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openActionModal('pawn')"
+          class="group flex flex-col items-center justify-center py-3 px-1.5 rounded-[20px] bg-cardSurface border border-white/5 hover:border-amber-400/50 transition active:scale-95 shadow-sm"
+        >
+          <span class="w-10 h-10 rounded-full bg-amber-950/85 text-[#f59e0b] flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+            </svg>
+          </span>
+          <span class="text-[11.5px] font-bold text-slate-200 leading-tight text-center">ฝากจำนำ</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openActionModal('consignment')"
+          class="group flex flex-col items-center justify-center py-3 px-1.5 rounded-[20px] bg-cardSurface border border-white/5 hover:border-emerald-400/50 transition active:scale-95 shadow-sm"
+        >
+          <span class="w-10 h-10 rounded-full bg-emerald-950/85 text-[#22c55e] flex items-center justify-center mb-1.5 group-hover:scale-105 transition">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+              <path d="M3 3v5h5" />
+              <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16" />
+              <path d="M16 16h5v5" />
+            </svg>
+          </span>
+          <span class="text-[11.5px] font-bold text-slate-200 leading-tight text-center">สินค้ามือสอง</span>
+        </button>
+      </section>
+
+      <!-- 4. DAILY PAYMENT LOG CARD -->
+      <section aria-label="บันทึกรับเงินวันนี้" class="rounded-[24px] p-4 bg-cardSurface border border-white/5 shadow-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-start gap-3">
+            <div class="w-9 h-9 rounded-xl bg-amber-950/85 text-[#f59e0b] flex items-center justify-center shrink-0 mt-0.5">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="text-[14.5px] font-extrabold text-white flex items-center gap-1.5">
+                <span>📝 บันทึกรับเงินวันนี้</span>
+              </h2>
+              <p class="text-[11.5px] text-slate-400 mt-0.5">
+                ตรวจสอบแยกยอดเงินสดและเงินโอนรายวัน
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onclick="openDailyReportModal()"
+            class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-cardElevated text-amber-300 border border-amber-500/30 hover:border-amber-400/60 transition active:scale-95 shrink-0 flex items-center gap-1"
+          >
+            <span>📅</span>
+            <span>ดูย้อนหลัง</span>
+          </button>
+        </div>
+
+        <!-- Two Split Sub-Cards: รับชำระเงินสด & รับโอนผ่านบัญชี -->
+        <div class="mt-4 grid grid-cols-2 gap-3">
+          <div class="rounded-2xl p-3 bg-[#0d2219] border border-[#22c55e]/35">
+            <div class="flex items-center gap-1.5 text-[12px] font-bold text-[#4ade80]">
+              <span>💵</span>
+              <span class="truncate">รับชำระเงินสด</span>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-[11px] text-slate-300">
+              <span class="inline-flex items-center gap-1">
+                <span class="text-[#f97316]">🛍️</span>
+                <span>ขายหน้าร้าน:</span>
+              </span>
+              <span id="cash-pos-amount" class="font-extrabold text-white">฿0.00</span>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
+              <span>ซ่อม/จำนำ/มือสอง:</span>
+              <span id="cash-other-amount" class="font-bold text-[#22c55e]">฿0.00</span>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-3 bg-[#0e1b33] border border-[#3b82f6]/35">
+            <div class="flex items-center gap-1.5 text-[12px] font-bold text-[#60a5fa]">
+              <span>💳</span>
+              <span class="truncate">รับโอนผ่านบัญชี</span>
+            </div>
+            <div class="mt-3 flex items-center justify-between text-[11px] text-slate-300">
+              <span class="inline-flex items-center gap-1">
+                <span class="text-[#f97316]">🛍️</span>
+                <span>ขายหน้าร้าน:</span>
+              </span>
+              <span id="transfer-pos-amount" class="font-extrabold text-white">฿0.00</span>
+            </div>
+            <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
+              <span>ซ่อม/จำนำ/มือสอง:</span>
+              <span id="transfer-other-amount" class="font-bold text-[#3b82f6]">฿0.00</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Transactions List -->
+        <div class="mt-4 pt-3 border-t border-white/10">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11.5px] font-bold text-slate-300">รายการรับเงินและบิลล่าสุด (แตะเพื่อดู/พิมพ์ใบเสร็จ)</span>
+            <span id="tx-badge" class="text-[10.5px] px-2 py-0.5 rounded-full bg-cardElevated text-slate-400 font-semibold">0 บิล</span>
+          </div>
+          <div id="tx-list" class="space-y-2 max-h-52 overflow-y-auto no-scrollbar"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 5. FLOATING BOTTOM NAVIGATION BAR -->
+    <nav
+      aria-label="แถบนำทางหลัก"
+      class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-[26rem] z-30 rounded-[24px] px-2 py-1.5 bg-cardSurface/95 backdrop-blur-md border border-white/10 shadow-dockGlow flex items-center justify-between"
+    >
+      <button
+        type="button"
+        onclick="selectTab('home')"
+        id="tab-home"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-extrabold bg-[#8b5cf6]/20 text-purple-300 border border-[#8b5cf6]/40 transition active:scale-95"
+      >
+        <span class="w-5 h-5 rounded-md bg-[#8b5cf6] text-white flex items-center justify-center">
+          <svg class="w-3 h-3" viewBox="0 0 24 24" fill="currentColor">
+            <rect x="3" y="3" width="7" height="7" rx="1.2" />
+            <rect x="14" y="3" width="7" height="7" rx="1.2" />
+            <rect x="3" y="14" width="7" height="7" rx="1.2" />
+            <rect x="14" y="14" width="7" height="7" rx="1.2" />
+          </svg>
+        </span>
+        <span id="tab-label-home">หน้าแรก</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="selectTab('repair')"
+        id="tab-repair"
+        aria-label="รับงานซ่อม"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold text-slate-400 hover:text-white transition active:scale-95"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" />
+        </svg>
+        <span id="tab-label-repair" class="hidden">ซ่อม</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="selectTab('history')"
+        id="tab-history"
+        aria-label="ประวัติลูกค้าที่มาซ่อม"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold text-slate-400 hover:text-white transition active:scale-95"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" />
+          <rect x="9" y="3" width="6" height="4" rx="1" />
+          <path d="M9 12h6M9 16h4" />
+        </svg>
+        <span id="tab-label-history" class="hidden">ประวัติซ่อม</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="selectTab('pawn')"
+        id="tab-pawn"
+        aria-label="ฝากจำนำ"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold text-slate-400 hover:text-white transition active:scale-95"
+      >
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2" />
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 9v-2M12 17v-2M9 12H7M17 12h-2" />
+        </svg>
+        <span id="tab-label-pawn" class="hidden">จำนำ</span>
+      </button>
+
+      <button
+        type="button"
+        onclick="selectTab('finance')"
+        id="tab-finance"
+        aria-label="สรุปยอดวันต่อวันและการเงิน"
+        class="flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold text-slate-400 hover:text-white transition active:scale-95"
+      >
+        <span class="w-5 h-5 rounded-full bg-slate-400 text-[#0a0b14] flex items-center justify-center text-[11px] font-extrabold">$</span>
+        <span id="tab-label-finance" class="hidden">สรุปรายวัน</span>
+      </button>
+    </nav>
+
+    <!-- ACTION MODAL / BOTTOM SHEET FOR REPAIR, POS, PAWN, CONSIGNMENT -->
+    <div id="action-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-3">
+      <div class="w-full max-w-md rounded-[26px] bg-cardSurface border border-white/10 p-4 shadow-2xl animate-sheet-up max-h-[88vh] overflow-y-auto no-scrollbar">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <h3 id="action-modal-title" class="text-base font-extrabold text-white"></h3>
+          <button type="button" onclick="closeActionModal()" class="w-8 h-8 rounded-full bg-cardElevated text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <!-- 1. REPAIR INTAKE FORM -->
+        <form id="form-repair" onsubmit="submitRepairIntake(event)" class="hidden pt-3.5 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ชื่อลูกค้า *</label>
+              <input type="text" id="r-customer" required placeholder="คุณสมหญิง" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">เบอร์โทร</label>
+              <input type="tel" id="r-phone" placeholder="08x-xxx-xxxx" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">รุ่นมือถือ *</label>
+              <input type="text" id="r-model" required placeholder="iPhone 15 Pro Max" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">อาการเสีย *</label>
+              <input type="text" id="r-issue" required placeholder="เปลี่ยนจอ OLED / แบต" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ประเมินราคา / รับเงิน (บาท)</label>
+              <input type="number" id="r-price" min="0" step="1" value="1500" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ต้นทุนอะไหล่ (บาท)</label>
+              <input type="number" id="r-cost" min="0" step="1" value="0" placeholder="0" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">วิธีรับชำระ</label>
+            <select id="r-method" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400">
+              <option value="cash">💵 เงินสด</option>
+              <option value="transfer">💳 โอนผ่านบัญชี</option>
+            </select>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
+            <input type="checkbox" id="r-print-after" checked class="rounded accent-purple-500" />
+            <span>เปิดใบรับซ่อมพร้อมสั่งพิมพ์ทันทีหลังบันทึก</span>
+          </label>
+
+          <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:brightness-110 transition">
+            บันทึกใบรับซ่อม
+          </button>
+        </form>
+
+        <!-- 2. POS CHECKOUT VIEW -->
+        <div id="form-pos" class="hidden pt-3.5 space-y-3">
+          <div class="grid grid-cols-2 gap-2" id="pos-catalog"></div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="pos-customer" placeholder="ชื่อลูกค้า (ไม่บังคับ)" class="px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none" />
+            <input type="tel" id="pos-phone" placeholder="เบอร์โทร (ไม่บังคับ)" class="px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none" />
+          </div>
+
+          <div>
+            <select id="pos-method" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none">
+              <option value="cash">💵 รับชำระเงินสด</option>
+              <option value="transfer">💳 รับโอนผ่านบัญชี</option>
+            </select>
+          </div>
+
+          <div class="p-3 rounded-2xl bg-cardElevated border border-white/10 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-200">ตะกร้าสินค้า (<span id="pos-cart-qty">0</span>)</span>
+              <button type="button" onclick="clearPosCart()" class="text-[11px] text-rose-400 font-semibold hover:underline">ล้าง</button>
+            </div>
+            <div id="pos-cart-list" class="space-y-1 text-xs max-h-28 overflow-y-auto no-scrollbar text-slate-300">
+              <p class="text-slate-500 text-center py-1">ยังไม่มีสินค้าในตะกร้า</p>
+            </div>
+            <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+              <span class="text-xs font-bold text-slate-300">ยอดรวมสุทธิ</span>
+              <span id="pos-cart-total" class="text-base font-extrabold text-pink-400">฿0.00</span>
+            </div>
+          </div>
+
+          <button type="button" onclick="checkoutPosSale()" class="w-full py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-pink-600 to-purple-600 hover:brightness-110 transition">
+            ชำระเงิน & พิมพ์ใบเสร็จ
+          </button>
+        </div>
+
+        <!-- 3. PAWN INTAKE FORM -->
+        <form id="form-pawn" onsubmit="submitPawnIntake(event)" class="hidden pt-3.5 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ชื่อผู้ฝากจำนำ</label>
+              <input type="text" id="p-customer" placeholder="ลูกค้าทั่วไป" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">เบอร์โทร</label>
+              <input type="tel" id="p-phone" placeholder="08x-xxx-xxxx" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">รายการทรัพย์สิน *</label>
+              <input type="text" id="p-item" required placeholder="iPhone 14 128GB" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">วงเงิน / ยอดรับเงิน (บาท)</label>
+              <input type="number" id="p-amount" min="0" step="1" value="500" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">อัตราดอกเบี้ย / ค่าธรรมเนียม</label>
+              <input type="text" id="p-rate" value="2% ต่อเดือน" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-amber-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">วิธีรับชำระ</label>
+              <select id="p-method" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-amber-400">
+                <option value="cash">💵 เงินสด</option>
+                <option value="transfer">💳 โอนผ่านบัญชี</option>
+              </select>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
+            <input type="checkbox" id="p-print-after" checked class="rounded accent-amber-500" />
+            <span>เปิดตั๋วจำนำพร้อมพิมพ์</span>
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-xs text-slate-950 bg-gradient-to-r from-amber-400 to-yellow-500 hover:brightness-105 transition">
+            บันทึกตั๋วจำนำ & พิมพ์
+          </button>
+        </form>
+
+        <!-- 4. CONSIGNMENT INTAKE FORM -->
+        <form id="form-consignment" onsubmit="submitConsignmentIntake(event)" class="hidden pt-3.5 space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ชื่อผู้ขาย / ลูกค้า</label>
+              <input type="text" id="c-customer" placeholder="ลูกค้าทั่วไป" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">เบอร์โทร</label>
+              <input type="tel" id="c-phone" placeholder="08x-xxx-xxxx" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ชื่อสินค้ามือสอง *</label>
+              <input type="text" id="c-item" required placeholder="iPad Pro 11 M2" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ราคาขาย (บาท)</label>
+              <input type="number" id="c-price" min="0" step="1" value="18500" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ค่าคอมมิชชั่น (%)</label>
+              <input type="number" id="c-commission" min="0" max="100" step="1" value="5" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-emerald-400" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">วิธีรับเงินมัดจำ/ค่าดำเนินการ</label>
+              <select id="c-method" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-emerald-400">
+                <option value="cash">💵 เงินสด</option>
+                <option value="transfer">💳 โอนผ่านบัญชี</option>
+              </select>
+            </div>
+          </div>
+          <label class="flex items-center gap-2 text-xs text-slate-300 pt-1 cursor-pointer">
+            <input type="checkbox" id="c-print-after" checked class="rounded accent-emerald-500" />
+            <span>เปิดใบเสร็จสินค้ามือสองพร้อมพิมพ์</span>
+          </label>
+          <button type="submit" class="w-full py-2.5 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-emerald-600 to-teal-600 hover:brightness-110 transition">
+            บันทึกรายการสินค้ามือสอง & พิมพ์
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- DAILY REPORT (DAY-BY-DAY SUMMARY) MODAL -->
+    <div id="daily-report-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-3">
+      <div class="w-full max-w-md rounded-[26px] bg-cardSurface border border-white/10 p-4 shadow-2xl animate-sheet-up max-h-[90vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <div>
+            <h3 class="text-base font-extrabold text-white">📅 สรุปยอดวันต่อวัน (ย้อนหลัง)</h3>
+            <p class="text-[11px] text-slate-400 mt-0.5">เลือกวันที่เพื่อดูยอดขาย งานซ่อม และรายการลูกค้าในวันนั้น</p>
+          </div>
+          <button type="button" onclick="closeDailyReportModal()" class="w-8 h-8 rounded-full bg-cardElevated text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <!-- Date Filter & Quick Buttons -->
+        <div class="mt-3 space-y-2">
+          <div class="flex items-center gap-2">
+            <input
+              type="date"
+              id="daily-report-date"
+              onchange="renderDailyReport()"
+              class="flex-1 px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-amber-400"
+            />
+            <button
+              type="button"
+              onclick="setDailyReportDate(getTodayDateKey())"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35 hover:bg-amber-500/30 transition"
+            >
+              วันนี้
+            </button>
+            <button
+              type="button"
+              onclick="openDailySummaryPrint(selectedReportDate)"
+              class="px-2.5 py-2 rounded-xl text-[11px] font-bold bg-purple-600/30 text-purple-200 border border-purple-400/35 hover:bg-purple-600/50 transition"
+            >
+              🖨️ พิมพ์
+            </button>
+          </div>
+          <!-- Available date chips -->
+          <div id="daily-report-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+
+        <!-- Selected Day Summary Cards -->
+        <div id="daily-report-stats" class="mt-2.5 rounded-2xl p-3 bg-cardElevated/90 border border-white/10 space-y-2"></div>
+
+        <!-- Selected Day Transactions -->
+        <div class="mt-3 flex-1 overflow-y-auto no-scrollbar space-y-2 pr-0.5" id="daily-report-list"></div>
+      </div>
+    </div>
+
+    <!-- REPAIR CUSTOMER HISTORY MODAL -->
+    <div id="repair-history-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-3">
+      <div class="w-full max-w-md rounded-[26px] bg-cardSurface border border-white/10 p-4 shadow-2xl animate-sheet-up max-h-[88vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <div>
+            <h3 class="text-base font-extrabold text-white">📋 ประวัติลูกค้าที่มาซ่อม</h3>
+            <p id="repair-history-summary" class="text-[11px] text-slate-400 mt-0.5">ดูประวัติการซ่อมย้อนหลัง ค้นหาชื่อ เบอร์โทร หรือรุ่นเครื่อง</p>
+          </div>
+          <button type="button" onclick="closeRepairHistoryModal()" class="w-8 h-8 rounded-full bg-cardElevated text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <!-- Search + Quick Add Repair -->
+        <div class="mt-3 flex items-center gap-2">
+          <input
+            type="search"
+            id="repair-history-search"
+            oninput="renderRepairHistoryList()"
+            placeholder="ค้นหาชื่อ, เบอร์โทร, รุ่น, อาการ หรือเลขบิล..."
+            class="flex-1 px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-fuchsia-400"
+          />
+          <button
+            type="button"
+            onclick="closeRepairHistoryModal(); openActionModal('repair');"
+            class="px-3 py-2 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:brightness-110 shrink-0 transition active:scale-95"
+          >
+            + รับซ่อม
+          </button>
+        </div>
+
+        <!-- History List -->
+        <div id="repair-history-list" class="mt-3 flex-1 overflow-y-auto no-scrollbar space-y-2.5 pr-0.5"></div>
+      </div>
+    </div>
+
+    <!-- STOCK INVENTORY MANAGEMENT MODAL -->
+    <div id="stock-modal" class="fixed inset-0 z-40 hidden items-end sm:items-center justify-center bg-black/75 backdrop-blur-xs p-3">
+      <div class="w-full max-w-md rounded-[26px] bg-cardSurface border border-white/10 p-4 shadow-2xl animate-sheet-up max-h-[90vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <div>
+            <h3 class="text-base font-extrabold text-white">📦 สต๊อกสินค้า & อะไหล่</h3>
+            <p id="stock-summary-text" class="text-[11px] text-slate-400 mt-0.5">จัดการรายการสินค้า ราคาทุน ราคาขาย และจำนวนคงเหลือ</p>
+          </div>
+          <button type="button" onclick="closeStockModal()" class="w-8 h-8 rounded-full bg-cardElevated text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <!-- Summary KPI Strip -->
+        <div id="stock-kpi-strip" class="mt-3 grid grid-cols-3 gap-2 text-center"></div>
+
+        <!-- Category Filter Chips + Add Custom Category -->
+        <div class="mt-3 space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10.5px] font-bold text-slate-300">หมวดหมู่สินค้า</span>
+            <button
+              type="button"
+              onclick="toggleCustomCategoryBar()"
+              class="px-2 py-0.5 rounded-lg text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 hover:bg-cyan-500/30 transition active:scale-95"
+            >
+              + เพิ่มหมวดหมู่
+            </button>
+          </div>
+          <div id="custom-category-bar" class="hidden flex items-center gap-1.5">
+            <input
+              type="text"
+              id="new-stock-category-input"
+              placeholder="พิมพ์ชื่อหมวด เช่น จอ, แบต, สายชาร์จ..."
+              class="flex-1 px-2.5 py-1.5 rounded-xl text-[11px] bg-voidBg border border-cyan-500/40 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();addCustomStockCategory();}"
+            />
+            <button
+              type="button"
+              onclick="addCustomStockCategory()"
+              class="px-3 py-1.5 rounded-xl text-[11px] font-extrabold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition active:scale-95 shrink-0"
+            >
+              เพิ่ม
+            </button>
+          </div>
+          <div id="stock-category-chips" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+        </div>
+
+        <!-- Search + Add Button -->
+        <div class="mt-3 flex items-center gap-2">
+          <input
+            type="search"
+            id="stock-search-input"
+            oninput="renderStockList()"
+            placeholder="ค้นหาชื่อสินค้า, หมวดหมู่ หรือรหัส..."
+            class="flex-1 px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400"
+          />
+          <button
+            type="button"
+            onclick="openStockForm()"
+            class="px-3 py-2 rounded-xl text-xs font-extrabold text-slate-950 bg-gradient-to-r from-cyan-400 to-emerald-400 hover:brightness-110 shrink-0 transition active:scale-95"
+          >
+            + เพิ่มสินค้า
+          </button>
+        </div>
+
+        <!-- Add / Edit Product Form (collapsible) -->
+        <form id="stock-item-form" onsubmit="saveStockItem(event)" class="hidden mt-3 p-3 rounded-2xl bg-cardElevated/95 border border-cyan-500/30 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="stock-form-title" class="text-xs font-extrabold text-cyan-300">➕ เพิ่มสินค้าใหม่เข้าสต๊อก</span>
+            <button type="button" onclick="closeStockForm()" class="text-[11px] text-slate-400 hover:text-white font-bold">ยกเลิก</button>
+          </div>
+          <input type="hidden" id="stock-item-id" />
+          <div class="grid grid-cols-2 gap-2">
+            <div class="col-span-2">
+              <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">ชื่อสินค้า / อะไหล่ *</label>
+              <input type="text" id="stock-item-name" required placeholder="เช่น จอ iPhone 13 Pro แท้" class="w-full px-3 py-1.5 rounded-xl text-xs bg-voidBg border border-white/10 text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-semibold text-slate-300 mb-1 flex items-center justify-between">
+                <span>หมวดหมู่</span>
+                <button type="button" onclick="promptAddStockCategoryFromForm()" class="text-[9.5px] text-cyan-300 hover:underline font-bold">+ สร้างหมวด</button>
+              </label>
+              <select id="stock-item-tag" class="w-full px-2.5 py-1.5 rounded-xl text-xs bg-voidBg border border-white/10 text-white focus:outline-none focus:border-cyan-400"></select>
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">จำนวนคงเหลือ (ชิ้น)</label>
+              <input type="number" id="stock-item-qty" min="0" step="1" value="1" class="w-full px-3 py-1.5 rounded-xl text-xs bg-voidBg border border-white/10 text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">ราคาทุน (บาท)</label>
+              <input type="number" id="stock-item-cost" min="0" step="1" value="0" class="w-full px-3 py-1.5 rounded-xl text-xs bg-voidBg border border-white/10 text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+            <div>
+              <label class="block text-[10.5px] font-semibold text-slate-300 mb-1">ราคาขาย (บาท) *</label>
+              <input type="number" id="stock-item-price" min="0" step="1" required value="0" class="w-full px-3 py-1.5 rounded-xl text-xs bg-voidBg border border-white/10 text-white focus:outline-none focus:border-cyan-400" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2 rounded-xl text-xs font-extrabold text-slate-950 bg-cyan-400 hover:bg-cyan-300 transition active:scale-95">
+            💾 บันทึกสินค้า
+          </button>
+        </form>
+
+        <!-- Stock Items List -->
+        <div id="stock-list" class="mt-3 flex-1 overflow-y-auto no-scrollbar space-y-2 pr-0.5"></div>
+      </div>
+    </div>
+
+    <!-- PRINT & RECEIPT PREVIEW MODAL -->
+    <div id="print-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-xs p-3">
+      <div class="w-full max-w-md rounded-[26px] bg-cardSurface border border-white/10 p-4 shadow-2xl animate-sheet-up max-h-[92vh] flex flex-col">
+        <div class="flex items-center justify-between pb-3 border-b border-white/10">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">🖨️ ตัวอย่างใบเสร็จ / ใบสรุปสำหรับพิมพ์</h3>
+            <p class="text-[11px] text-slate-400">รองรับเครื่องพิมพ์ใบเสร็จความร้อน 80mm และพิมพ์สรุป</p>
+          </div>
+          <button type="button" onclick="closePrintModal()" class="w-8 h-8 rounded-full bg-cardElevated text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <div class="mt-3 grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onclick="setPrintMode('80mm')"
+            id="mode-btn-80mm"
+            class="py-2 px-3 rounded-xl text-xs font-extrabold bg-[#8b5cf6] text-white transition"
+          >
+            🧾 ใบเสร็จ / ใบรับ
+          </button>
+          <button
+            type="button"
+            onclick="setPrintMode('summary')"
+            id="mode-btn-summary"
+            class="py-2 px-3 rounded-xl text-xs font-bold bg-cardElevated text-slate-300 hover:text-white transition"
+          >
+            📊 สรุปรายรับรายวัน
+          </button>
+        </div>
+
+        <div class="mt-3 flex-1 overflow-y-auto no-scrollbar rounded-2xl bg-slate-900/90 p-3 border border-white/10">
+          <div id="receipt-preview-box" class="thermal-80mm-preview rounded-md p-3.5 shadow-md text-[12px] leading-relaxed"></div>
+        </div>
+
+        <div class="mt-3 pt-3 border-t border-white/10 space-y-2">
+          <div class="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onclick="printViaRawBT()"
+              class="col-span-2 py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:brightness-110 shadow-md flex items-center justify-center gap-1.5 transition active:scale-95"
+            >
+              <span>🖨️</span>
+              <span>พิมพ์ผ่าน RawBT (Bluetooth Classic / AIMO)</span>
+            </button>
+            <div class="col-span-2 text-[10px] text-amber-300/90 text-center bg-amber-950/40 border border-amber-500/20 rounded-lg py-1 px-2">
+              💡 ถ้ากด RawBT แล้วเงียบ ให้กดปุ่ม <b>"สั่งพิมพ์เลย (Browser)"</b> แล้วเลือกเครื่องพิมพ์ <b>RawBT</b>
+            </div>
+            <button
+              type="button"
+              onclick="printViaWebBluetooth()"
+              class="py-2 px-2.5 rounded-xl text-[11px] font-bold text-sky-300 bg-sky-950/80 border border-sky-500/35 hover:bg-sky-900/70 flex items-center justify-center gap-1 transition active:scale-95"
+            >
+              <span>📶</span>
+              <span>Web Bluetooth (BLE)</span>
+            </button>
+            <button
+              type="button"
+              onclick="triggerBrowserPrint()"
+              class="py-2 px-2.5 rounded-xl text-[11px] font-extrabold text-white bg-gradient-to-r from-emerald-500 to-teal-600 hover:brightness-110 shadow-md flex items-center justify-center gap-1 transition active:scale-95"
+            >
+              <span>🌐</span>
+              <span>สั่งพิมพ์เลย (Browser)</span>
+            </button>
+          </div>
+          <button
+            type="button"
+            onclick="closePrintModal()"
+            class="w-full py-2 rounded-xl text-xs font-bold bg-cardElevated text-slate-300 hover:text-white transition"
+          >
+            ปิดหน้าต่าง
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BACKUP & EXPORT/IMPORT MODAL -->
+    <div id="backup-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs p-3">
+      <div class="w-full max-w-md rounded-[26px] bg-cardSurface border border-white/10 p-4 shadow-2xl animate-sheet-up max-h-[90vh] overflow-y-auto no-scrollbar space-y-3">
+        <div class="flex items-center justify-between pb-2.5 border-b border-white/10">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">💾 สำรองข้อมูลเบื้องหลังอัตโนมัติ (รายวัน)</h3>
+            <p class="text-[11px] text-slate-400">ระบบสำรองข้อมูลแยกวันอัตโนมัติ 2 ชั้น (IndexedDB + LocalStorage)</p>
+          </div>
+          <button type="button" onclick="closeBackupModal()" class="w-8 h-8 rounded-full bg-cardElevated text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <div class="rounded-2xl p-3 bg-emerald-950/35 border border-emerald-500/30 text-[11.5px] text-slate-200 space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-emerald-300">🛡️ สถานะสำรองอัตโนมัติเบื้องหลัง</span>
+            <span id="auto-backup-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">ทำงานปกติ</span>
+          </div>
+          <p id="auto-backup-status-text" class="text-[10.5px] text-slate-300 leading-relaxed">
+            ระบบบันทึกข้อมูลสำรองแยกตามวันอัตโนมัติทุกครั้งที่มีการแก้ไขหรือเพิ่มรายการ (เก็บย้อนหลังสูงสุด 60 วัน)
+          </p>
+        </div>
+
+        <!-- AUTO SERVER / CLOUD UPLOAD (GITHUB / WEBHOOK) -->
+        <div class="rounded-2xl p-3 bg-sky-950/40 border border-sky-500/35 text-[11.5px] text-slate-200 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sky-300">☁️ อัปโหลดขึ้น Server / GitHub อัตโนมัติรายวัน</span>
+            <span id="cloud-upload-status-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10">ยังไม่ตั้งค่า</span>
+          </div>
+          <p id="cloud-upload-status-text" class="text-[10.5px] text-slate-300 leading-relaxed">
+            ตั้งค่าครั้งเดียว ระบบจะส่งไฟล์สำรอง <span class="font-mono text-sky-300">backup-YYYY-MM-DD.json</span> ขึ้น GitHub Repository หรือ Server ส่วนตัวอัตโนมัติทุกครั้งที่มีการบันทึกบิล และดึงข้อมูลข้ามเครื่องได้ทันที
+          </p>
+
+          <div class="space-y-2 pt-1">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-0.5">GitHub Username</label>
+                <input type="text" id="cfg-gh-owner" placeholder="Jackbet888k" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] bg-voidBg border border-white/10 text-white font-mono focus:outline-none focus:border-sky-400" />
+              </div>
+              <div>
+                <label class="block text-[10px] font-semibold text-slate-300 mb-0.5">ชื่อ Repository เก็บข้อมูล</label>
+                <input type="text" id="cfg-gh-repo" placeholder="iservice-backups" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] bg-voidBg border border-white/10 text-white font-mono focus:outline-none focus:border-sky-400" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-300 mb-0.5">GitHub Personal Access Token (สิทธิ์ repo)</label>
+              <input type="password" id="cfg-gh-token" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] bg-voidBg border border-white/10 text-white font-mono focus:outline-none focus:border-sky-400" />
+            </div>
+            <div>
+              <label class="block text-[10px] font-semibold text-slate-300 mb-0.5">หรือ Custom Server / Google Apps Script Webhook URL (ถ้ามี)</label>
+              <input type="url" id="cfg-webhook-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-2.5 py-1.5 rounded-xl text-[11px] bg-voidBg border border-white/10 text-white font-mono focus:outline-none focus:border-sky-400" />
+            </div>
+            <label class="flex items-center gap-2 text-[11px] text-slate-200 cursor-pointer pt-0.5">
+              <input type="checkbox" id="cfg-auto-cloud-enabled" checked class="rounded accent-sky-400" />
+              <span>เปิดอัปโหลดขึ้น Server อัตโนมัติทุกครั้งที่มีรายการใหม่ (รายวัน)</span>
+            </label>
+            <div class="grid grid-cols-3 gap-1.5 pt-0.5">
+              <button
+                type="button"
+                onclick="saveCloudServerConfig()"
+                class="py-2 px-2 rounded-xl text-[10.5px] font-extrabold text-slate-950 bg-sky-400 hover:bg-sky-300 transition active:scale-95"
+              >
+                💾 บันทึกตั้งค่า
+              </button>
+              <button
+                type="button"
+                onclick="uploadDailyBackupToServer(true)"
+                class="py-2 px-2 rounded-xl text-[10.5px] font-extrabold text-white bg-blue-600 hover:bg-blue-500 transition active:scale-95"
+              >
+                ☁️ อัปโหลดทันที
+              </button>
+              <button
+                type="button"
+                onclick="pullLatestBackupFromServer()"
+                class="py-2 px-2 rounded-xl text-[10.5px] font-extrabold text-amber-200 bg-amber-600/35 border border-amber-400/40 hover:bg-amber-600/55 transition active:scale-95"
+              >
+                ⬇️ ดึงจาก Server
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Background Snapshots List -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[11.5px] font-extrabold text-amber-300">📅 จุดสำรองข้อมูลเบื้องหลังรายวัน (กดเพื่อกู้คืน)</span>
+            <button
+              type="button"
+              onclick="triggerManualDailySnapshot()"
+              class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/35 hover:bg-amber-500/30 transition active:scale-95"
+            >
+              + บันทึกจุดสำรองตอนนี้
+            </button>
+          </div>
+          <div id="daily-backup-snapshots-list" class="space-y-1.5 max-h-48 overflow-y-auto no-scrollbar pr-0.5">
+            <div class="text-center py-3 text-[11px] text-slate-400">กำลังโหลดรายการสำรอง...</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <button
+            type="button"
+            onclick="exportShopBackupJson()"
+            class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-slate-950 bg-emerald-400 hover:bg-emerald-300 transition active:scale-95"
+          >
+            ⬇️ ดาวน์โหลดไฟล์ JSON
+          </button>
+          <label class="py-2.5 px-3 rounded-xl text-xs font-extrabold text-center text-white bg-indigo-600 hover:bg-indigo-500 cursor-pointer transition active:scale-95">
+            ⬆️ นำเข้าไฟล์ JSON
+            <input type="file" id="import-json-input" accept="application/json" onchange="importShopBackupJson(event)" class="hidden" />
+          </label>
+        </div>
+
+        <div class="pt-2.5 border-t border-white/10 space-y-2">
+          <div class="text-[11.5px] font-bold text-slate-200">🔐 เปลี่ยนรหัส PIN เข้าใช้งาน (4 หลัก)</div>
+          <div class="flex items-center gap-2">
+            <input type="password" inputmode="numeric" maxlength="4" id="new-pin-input" placeholder="รหัสใหม่ 4 ตัว" class="flex-1 px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white text-center font-mono tracking-widest focus:outline-none focus:border-purple-400" />
+            <button type="button" onclick="saveNewPin()" class="px-3.5 py-2 rounded-xl text-xs font-bold text-white bg-purple-600 hover:bg-purple-500 transition active:scale-95">
+              บันทึกรหัส
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN / SHOP SETTINGS MODAL -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/80 backdrop-blur-xs p-3">
+      <div class="w-full max-w-md rounded-[26px] bg-cardSurface border border-white/10 p-4 shadow-2xl animate-sheet-up max-h-[90vh] overflow-y-auto no-scrollbar space-y-4">
+        <div class="flex items-center justify-between pb-2.5 border-b border-white/10">
+          <div>
+            <h3 class="text-sm font-extrabold text-white">👤 จัดการข้อมูลร้าน (Admin)</h3>
+            <p class="text-[11px] text-slate-400">แก้ไขชื่อร้าน ที่อยู่ เบอร์โทร และอัปโหลดโลโก้</p>
+          </div>
+          <button type="button" onclick="closeAdminModal()" class="w-8 h-8 rounded-full bg-cardElevated text-slate-300 hover:text-white flex items-center justify-center text-sm font-bold">✕</button>
+        </div>
+
+        <form onsubmit="saveAdminSettings(event)" class="space-y-3.5">
+          <!-- Logo Upload -->
+          <div class="flex items-center gap-3.5 p-3 rounded-2xl bg-cardElevated/70 border border-white/10">
+            <div class="w-16 h-16 rounded-2xl bg-voidBg border border-white/15 flex items-center justify-center overflow-hidden shrink-0">
+              <img id="admin-logo-preview" src="" alt="ตัวอย่างโลโก้" class="w-full h-full object-cover hidden" />
+              <span id="admin-logo-placeholder" class="text-2xl">🏪</span>
+            </div>
+            <div class="flex-1 space-y-1.5 min-w-0">
+              <div class="text-xs font-bold text-white">โลโก้ร้าน</div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <label class="px-3 py-1.5 rounded-xl text-[11px] font-bold bg-indigo-600 hover:bg-indigo-500 text-white cursor-pointer transition active:scale-95">
+                  📷 อัปโหลดโลโก้
+                  <input type="file" id="admin-logo-input" accept="image/*" onchange="handleAdminLogoUpload(event)" class="hidden" />
+                </label>
+                <button type="button" onclick="removeAdminLogo()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500/30 transition active:scale-95">
+                  ลบรูป
+                </button>
+              </div>
+              <p class="text-[10px] text-slate-400">แสดงบนมุมขวาบนและหัวใบเสร็จ</p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ชื่อร้าน *</label>
+            <input type="text" id="admin-shop-name" required class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+          </div>
+
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">ที่อยู่ร้าน</label>
+            <textarea id="admin-shop-address" rows="2" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400 resize-none"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-[11.5px] font-semibold text-slate-300 mb-1">เบอร์โทรศัพท์</label>
+            <input type="tel" id="admin-shop-phone" class="w-full px-3 py-2 rounded-xl text-xs bg-cardElevated border border-white/10 text-white focus:outline-none focus:border-purple-400" />
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button type="button" onclick="closeAdminModal()" class="py-2.5 rounded-xl text-xs font-bold bg-cardElevated text-slate-300 hover:text-white transition">
+              ยกเลิก
+            </button>
+            <button type="submit" class="py-2.5 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:brightness-110 transition active:scale-95">
+              💾 บันทึกข้อมูล
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Banner -->
+    <div id="toast-box" class="fixed top-10 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-2xl bg-white text-slate-900 text-xs font-extrabold shadow-xl border border-slate-200">
+      <span id="toast-text"></span>
+    </div>
+  </div>
+
+  <!-- Dedicated Print Output Zone -->
+  <div id="print-output-zone" class="hidden"></div>
+
+  <script>
+    const STORAGE_KEY = 'iservice_pro_v10_ninja_smartphone_state';
+
+    const DEFAULT_DATA = {
+      darkMode: true,
+      cloudOnline: true,
+      activeTab: 'home',
+      shopName: 'นินจา สมาร์ทโฟน',
+      shopAddress: 'เลขที่ 114 ต.นาอาน อ.เมืองเลย จ.เลย 42000',
+      shopPhone: '0801088779',
+      shopLogo: '',
+      version: 'iService Pro v27',
+      counters: {
+        repairs: 0,
+        sales: 0,
+        pawns: 0,
+      },
+      payments: {
+        cashPos: 0,
+        cashOther: 0,
+        transferPos: 0,
+        transferOther: 0,
+      },
+      stockCategories: ['จอ', 'แบต', 'อุปกรณ์เสริม', 'อะไหล่แท้', 'อะไหล่', 'เครื่องมือสอง', 'อื่นๆ'],
+      catalog: [
+        { id: 'item-1', name: 'จอ iPhone 15 Pro Max', price: 6900, cost: 4200, tag: 'จอ', qty: 3 },
+        { id: 'item-2', name: 'แบตเตอรี่แท้', price: 1290, cost: 650, tag: 'แบต', qty: 10 },
+        { id: 'item-3', name: 'ฟิล์มกระจก', price: 250, cost: 50, tag: 'อุปกรณ์เสริม', qty: 25 },
+        { id: 'item-4', name: 'สายชาร์จ USB-C', price: 390, cost: 120, tag: 'อุปกรณ์เสริม', qty: 15 },
+      ],
+      cart: [],
+      transactions: [],
+      repairs: [],
+      pawns: [],
+      consignments: [],
+    };
+
+    let appState = loadAppState();
+    let printMode = '80mm';
+    let activeReceiptDoc = null;
+    let selectedReportDate = getTodayDateKey();
+
+    function getTodayDateKey(dateObj = new Date()) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-CA', {
+          timeZone: 'Asia/Bangkok',
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit',
+        }).formatToParts(dateObj);
+        const y = parts.find((p) => p.type === 'year')?.value;
+        const m = parts.find((p) => p.type === 'month')?.value;
+        const d = parts.find((p) => p.type === 'day')?.value;
+        if (y && m && d) return `${y}-${m}-${d}`;
+      } catch (_) {}
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatThaiDateLabel(dateKey) {
+      if (!dateKey || !/^\d{4}-\d{2}-\d{2}$/.test(dateKey)) return dateKey || '';
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d, 12, 0, 0));
+      return dt.toLocaleDateString('th-TH', {
+        timeZone: 'Asia/Bangkok',
+        weekday: 'short',
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric',
+      });
+    }
+
+    function getTxDateKey(tx) {
+      if (tx && tx.timestamp) {
+        const dt = new Date(Number(tx.timestamp));
+        if (!isNaN(dt.getTime())) return getTodayDateKey(dt);
+      }
+      if (tx && tx.dateKey && /^\d{4}-\d{2}-\d{2}$/.test(tx.dateKey)) {
+        return tx.dateKey;
+      }
+      return getTodayDateKey();
+    }
+
+    const DAILY_BACKUP_INDEX_KEY = 'iservice_pro_v10_daily_backups_index';
+    const DAILY_BACKUP_PREFIX = 'iservice_pro_v10_daily_bak_';
+    const IDB_DB_NAME = 'iServiceProBackupDB';
+    const IDB_STORE_NAME = 'dailySnapshots';
+    const MAX_DAILY_BACKUPS = 60;
+
+    function normalizeParsedState(parsed) {
+      if (!parsed || typeof parsed !== 'object') return structuredClone(DEFAULT_DATA);
+      return {
+        ...structuredClone(DEFAULT_DATA),
+        ...parsed,
+        counters: { ...DEFAULT_DATA.counters, ...(parsed.counters || {}) },
+        payments: { ...DEFAULT_DATA.payments, ...(parsed.payments || {}) },
+        stockCategories: Array.isArray(parsed.stockCategories) && parsed.stockCategories.length > 0
+          ? parsed.stockCategories
+          : structuredClone(DEFAULT_DATA.stockCategories),
+        catalog: Array.isArray(parsed.catalog)
+          ? parsed.catalog.map((it) => ({ ...it, qty: Number.isFinite(Number(it.qty)) ? Number(it.qty) : 0 }))
+          : structuredClone(DEFAULT_DATA.catalog),
+        repairs: Array.isArray(parsed.repairs) ? parsed.repairs : [],
+        pawns: Array.isArray(parsed.pawns) ? parsed.pawns : [],
+        consignments: Array.isArray(parsed.consignments) ? parsed.consignments : [],
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+      };
+    }
+
+    function hasMeaningfulData(stateObj) {
+      if (!stateObj || typeof stateObj !== 'object') return false;
+      const hasTx = Array.isArray(stateObj.transactions) && stateObj.transactions.length > 0;
+      const hasRep = Array.isArray(stateObj.repairs) && stateObj.repairs.length > 0;
+      const hasPawn = Array.isArray(stateObj.pawns) && stateObj.pawns.length > 0;
+      const hasCons = Array.isArray(stateObj.consignments) && stateObj.consignments.length > 0;
+      const customCatalog = Array.isArray(stateObj.catalog) && stateObj.catalog.length !== DEFAULT_DATA.catalog.length;
+      return hasTx || hasRep || hasPawn || hasCons || customCatalog;
+    }
+
+    function openBackupIndexedDB() {
+      return new Promise((resolve, reject) => {
+        if (!('indexedDB' in window)) {
+          reject(new Error('IndexedDB unsupported'));
+          return;
+        }
+        const req = indexedDB.open(IDB_DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE_NAME)) {
+            db.createObjectStore(IDB_STORE_NAME, { keyPath: 'dateKey' });
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function writeSnapshotToIndexedDB(snapshotRecord) {
+      try {
+        const db = await openBackupIndexedDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE_NAME, 'readwrite');
+          const store = tx.objectStore(IDB_STORE_NAME);
+          store.put(snapshotRecord);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+        db.close();
+      } catch (e) {
+        console.warn('IndexedDB backup write skipped:', e);
+      }
+    }
+
+    async function readAllSnapshotsFromIndexedDB() {
+      try {
+        const db = await openBackupIndexedDB();
+        const records = await new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE_NAME, 'readonly');
+          const store = tx.objectStore(IDB_STORE_NAME);
+          const req = store.getAll();
+          req.onsuccess = () => resolve(req.result || []);
+          req.onerror = () => reject(req.error);
+        });
+        db.close();
+        return records;
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function buildSnapshotSummary(stateObj) {
+      const txCount = Array.isArray(stateObj.transactions) ? stateObj.transactions.length : 0;
+      const repCount = Array.isArray(stateObj.repairs) ? stateObj.repairs.length : 0;
+      const stockCount = Array.isArray(stateObj.catalog) ? stateObj.catalog.length : 0;
+      const totalRev = (stateObj.transactions || []).reduce((s, t) => s + (Number(t.total) || 0), 0);
+      return { txCount, repCount, stockCount, totalRev };
+    }
+
+    function saveDailyBackgroundBackup(forceShowToast = false) {
+      try {
+        const now = new Date();
+        const dateKey = getTodayDateKey(now);
+        const summary = buildSnapshotSummary(appState);
+        const record = {
+          dateKey,
+          updatedAt: formatThaiDateTime(now),
+          timestamp: now.getTime(),
+          summary,
+          data: JSON.parse(JSON.stringify(appState)),
+        };
+
+        // 1. Save to LocalStorage daily slot + index
+        try {
+          localStorage.setItem(DAILY_BACKUP_PREFIX + dateKey, JSON.stringify(record));
+          let idxList = [];
+          try {
+            idxList = JSON.parse(localStorage.getItem(DAILY_BACKUP_INDEX_KEY) || '[]');
+            if (!Array.isArray(idxList)) idxList = [];
+          } catch (_) {
+            idxList = [];
+          }
+          idxList = idxList.filter((item) => item && item.dateKey !== dateKey);
+          idxList.unshift({
+            dateKey,
+            updatedAt: record.updatedAt,
+            timestamp: record.timestamp,
+            summary,
+          });
+          idxList.sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+          if (idxList.length > MAX_DAILY_BACKUPS) {
+            const removed = idxList.slice(MAX_DAILY_BACKUPS);
+            removed.forEach((r) => localStorage.removeItem(DAILY_BACKUP_PREFIX + r.dateKey));
+            idxList = idxList.slice(0, MAX_DAILY_BACKUPS);
+          }
+          localStorage.setItem(DAILY_BACKUP_INDEX_KEY, JSON.stringify(idxList));
+        } catch (lsErr) {
+          // If localStorage is tight, prune oldest daily backups and retry once
+          try {
+            const keys = Object.keys(localStorage).filter((k) => k.startsWith(DAILY_BACKUP_PREFIX)).sort();
+            if (keys.length > 3) {
+              localStorage.removeItem(keys[0]);
+              localStorage.setItem(DAILY_BACKUP_PREFIX + dateKey, JSON.stringify(record));
+            }
+          } catch (_) {}
+        }
+
+        // 2. Save asynchronously to IndexedDB (survives larger storage quotas cleanly)
+        writeSnapshotToIndexedDB(record);
+
+        if (forceShowToast) {
+          showToast(`สำรองข้อมูลประจำวัน (${formatThaiDateLabel(dateKey)}) เรียบร้อย`);
+        }
+
+        // 3. Auto-upload to configured Server / GitHub (debounced 4 seconds)
+        scheduleAutoServerUpload();
+      } catch (err) {
+        console.error('Background daily backup error:', err);
+      }
+    }
+
+    // =========================================================================
+    // AUTO SERVER / GITHUB DAILY BACKUP ENGINE
+    // =========================================================================
+    const SERVER_CFG_KEY = 'iservice_pro_server_backup_cfg';
+    let autoUploadDebounceTimer = null;
+    let isUploadingToServer = false;
+
+    function getServerBackupConfig() {
+      try {
+        const raw = localStorage.getItem(SERVER_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            ghOwner: parsed.ghOwner || 'Jackbet888k',
+            ghRepo: parsed.ghRepo || '',
+            ghToken: parsed.ghToken || '',
+            webhookUrl: parsed.webhookUrl || '',
+            enabled: parsed.enabled !== false,
+            lastUploadedAt: parsed.lastUploadedAt || '',
+            lastUploadedFile: parsed.lastUploadedFile || '',
+            lastError: parsed.lastError || '',
+          };
+        }
+      } catch (_) {}
+      return {
+        ghOwner: 'Jackbet888k',
+        ghRepo: '',
+        ghToken: '',
+        webhookUrl: '',
+        enabled: true,
+        lastUploadedAt: '',
+        lastUploadedFile: '',
+        lastError: '',
+      };
+    }
+
+    function saveServerBackupConfigObj(cfg) {
+      localStorage.setItem(SERVER_CFG_KEY, JSON.stringify(cfg));
+    }
+
+    function renderCloudServerConfigUI() {
+      const cfg = getServerBackupConfig();
+      const ownerEl = document.getElementById('cfg-gh-owner');
+      const repoEl = document.getElementById('cfg-gh-repo');
+      const tokenEl = document.getElementById('cfg-gh-token');
+      const hookEl = document.getElementById('cfg-webhook-url');
+      const enEl = document.getElementById('cfg-auto-cloud-enabled');
+      const badgeEl = document.getElementById('cloud-upload-status-badge');
+      const textEl = document.getElementById('cloud-upload-status-text');
+
+      if (ownerEl) ownerEl.value = cfg.ghOwner || 'Jackbet888k';
+      if (repoEl) repoEl.value = cfg.ghRepo || '';
+      if (tokenEl) tokenEl.value = cfg.ghToken || '';
+      if (hookEl) hookEl.value = cfg.webhookUrl || '';
+      if (enEl) enEl.checked = cfg.enabled !== false;
+
+      const hasTarget = Boolean((cfg.ghOwner && cfg.ghRepo && cfg.ghToken) || cfg.webhookUrl);
+      if (badgeEl) {
+        if (!hasTarget) {
+          badgeEl.textContent = 'ยังไม่ตั้งค่า';
+          badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-white/10';
+        } else if (cfg.lastError) {
+          badgeEl.textContent = 'อัปโหลดขัดข้อง';
+          badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-400/30';
+        } else if (cfg.enabled) {
+          badgeEl.textContent = 'พร้อมอัปโหลด Auto';
+          badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30';
+        } else {
+          badgeEl.textContent = 'ปิด Auto ชั่วคราว';
+          badgeEl.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/30';
+        }
+      }
+
+      if (textEl) {
+        if (cfg.lastError) {
+          textEl.innerHTML = `<span class="text-rose-300 font-bold">⚠️ ผิดพลาดล่าสุด:</span> ${escapeHtml(cfg.lastError)}`;
+        } else if (cfg.lastUploadedAt) {
+          textEl.innerHTML = `✅ อัปโหลดขึ้น Server ล่าสุด: <span class="font-bold text-white">${escapeHtml(cfg.lastUploadedAt)}</span> (${escapeHtml(cfg.lastUploadedFile || '')})`;
+        } else if (hasTarget) {
+          textEl.textContent = 'ตั้งค่าเรียบร้อย ระบบจะอัปโหลดไฟล์สำรองรายวันขึ้น Server อัตโนมัติทุกครั้งที่บันทึกข้อมูล';
+        }
+      }
+    }
+
+    function saveCloudServerConfig() {
+      const prev = getServerBackupConfig();
+      const cfg = {
+        ...prev,
+        ghOwner: (document.getElementById('cfg-gh-owner')?.value || '').trim(),
+        ghRepo: (document.getElementById('cfg-gh-repo')?.value || '').trim(),
+        ghToken: (document.getElementById('cfg-gh-token')?.value || '').trim(),
+        webhookUrl: (document.getElementById('cfg-webhook-url')?.value || '').trim(),
+        enabled: Boolean(document.getElementById('cfg-auto-cloud-enabled')?.checked),
+        lastError: '',
+      };
+      saveServerBackupConfigObj(cfg);
+      renderCloudServerConfigUI();
+      showToast('บันทึกการตั้งค่า Server สำรองข้อมูลแล้ว');
+      if (cfg.enabled && ((cfg.ghOwner && cfg.ghRepo && cfg.ghToken) || cfg.webhookUrl)) {
+        uploadDailyBackupToServer(true);
+      }
+    }
+
+    function scheduleAutoServerUpload() {
+      const cfg = getServerBackupConfig();
+      const hasTarget = Boolean((cfg.ghOwner && cfg.ghRepo && cfg.ghToken) || cfg.webhookUrl);
+      if (!cfg.enabled || !hasTarget) return;
+
+      clearTimeout(autoUploadDebounceTimer);
+      autoUploadDebounceTimer = setTimeout(() => {
+        uploadDailyBackupToServer(false);
+      }, 4000);
+    }
+
+    function utf8ToBase64(str) {
+      const bytes = new TextEncoder().encode(str);
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    function base64ToUtf8(b64) {
+      const clean = String(b64 || '').replace(/\s+/g, '');
+      const binary = atob(clean);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function uploadFileToGitHubRepo(owner, repo, token, filePath, jsonText, commitMsg) {
+      const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
+      const headers = {
+        'Authorization': `Bearer ${token}`,
+        'Accept': 'application/vnd.github+json',
+        'Content-Type': 'application/json',
+      };
+
+      let sha = undefined;
+      try {
+        const getRes = await fetch(apiUrl, { method: 'GET', headers });
+        if (getRes.ok) {
+          const existing = await getRes.json();
+          if (existing && existing.sha) sha = existing.sha;
+        }
+      } catch (_) {}
+
+      const body = {
+        message: commitMsg,
+        content: utf8ToBase64(jsonText),
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: 'PUT',
+        headers,
+        body: JSON.stringify(body),
+      });
+
+      if (!putRes.ok) {
+        let errDetail = `HTTP ${putRes.status}`;
+        try {
+          const errJson = await putRes.json();
+          if (errJson && errJson.message) errDetail = errJson.message;
+        } catch (_) {}
+        throw new Error(`GitHub: ${errDetail}`);
+      }
+      return await putRes.json();
+    }
+
+    async function uploadDailyBackupToServer(manual = false) {
+      if (isUploadingToServer) return;
+      const cfg = getServerBackupConfig();
+      const hasGh = Boolean(cfg.ghOwner && cfg.ghRepo && cfg.ghToken);
+      const hasHook = Boolean(cfg.webhookUrl);
+
+      if (!hasGh && !hasHook) {
+        if (manual) showToast('กรุณากรอกข้อมูล GitHub หรือ Webhook URL ก่อนครับ');
+        return;
+      }
+
+      isUploadingToServer = true;
+      const now = new Date();
+      const dateKey = getTodayDateKey(now);
+      const dailyFileName = `backups/backup-${dateKey}.json`;
+      const latestFileName = `backups/latest.json`;
+      const payloadObj = {
+        dateKey,
+        updatedAt: formatThaiDateTime(now),
+        timestamp: now.getTime(),
+        shopName: appState.shopName,
+        summary: buildSnapshotSummary(appState),
+        data: appState,
+      };
+      const jsonText = JSON.stringify(payloadObj, null, 2);
+
+      try {
+        if (hasGh) {
+          await uploadFileToGitHubRepo(
+            cfg.ghOwner,
+            cfg.ghRepo,
+            cfg.ghToken,
+            dailyFileName,
+            jsonText,
+            `Auto daily backup ${dateKey} (${formatThaiDateTime(now)})`
+          );
+          await uploadFileToGitHubRepo(
+            cfg.ghOwner,
+            cfg.ghRepo,
+            cfg.ghToken,
+            latestFileName,
+            jsonText,
+            `Update latest backup ${formatThaiDateTime(now)}`
+          );
+        }
+
+        if (hasHook) {
+          const res = await fetch(cfg.webhookUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: jsonText,
+          });
+          if (!res.ok) {
+            throw new Error(`Webhook HTTP ${res.status}`);
+          }
+        }
+
+        const updatedCfg = {
+          ...cfg,
+          lastUploadedAt: formatThaiDateTime(now),
+          lastUploadedFile: `backup-${dateKey}.json`,
+          lastError: '',
+        };
+        saveServerBackupConfigObj(updatedCfg);
+        renderCloudServerConfigUI();
+
+        const cloudTextEl = document.getElementById('cloud-text');
+        if (cloudTextEl && appState.cloudOnline) {
+          cloudTextEl.textContent = 'คลาวด์ ✓';
+        }
+        if (manual) {
+          showToast(`อัปโหลดไฟล์ backup-${dateKey}.json ขึ้น Server สำเร็จ!`);
+        }
+      } catch (err) {
+        console.error('Server auto-backup error:', err);
+        const updatedCfg = {
+          ...cfg,
+          lastError: err?.message || 'เชื่อมต่อ Server ไม่สำเร็จ',
+        };
+        saveServerBackupConfigObj(updatedCfg);
+        renderCloudServerConfigUI();
+        if (manual) {
+          showToast('อัปโหลดขึ้น Server ไม่สำเร็จ: ' + (err?.message || 'ตรวจสอบการตั้งค่า'));
+        }
+      } finally {
+        isUploadingToServer = false;
+      }
+    }
+
+    async function pullLatestBackupFromServer() {
+      const cfg = getServerBackupConfig();
+      if (!cfg.ghOwner || !cfg.ghRepo || !cfg.ghToken) {
+        showToast('กรุณากรอก GitHub Username, Repository และ Token ก่อนดึงข้อมูล');
+        return;
+      }
+      try {
+        showToast('กำลังดึงไฟล์สำรองล่าสุดจาก Server...');
+        const apiUrl = `https://api.github.com/repos/${encodeURIComponent(cfg.ghOwner)}/${encodeURIComponent(cfg.ghRepo)}/contents/backups/latest.json`;
+        const res = await fetch(apiUrl, {
+          headers: {
+            'Authorization': `Bearer ${cfg.ghToken}`,
+            'Accept': 'application/vnd.github+json',
+          },
+        });
+        if (!res.ok) {
+          throw new Error(`ไม่พบไฟล์สำรองบน Server (HTTP ${res.status})`);
+        }
+        const fileMeta = await res.json();
+        const decodedText = base64ToUtf8(fileMeta.content || '');
+        const parsed = JSON.parse(decodedText);
+        const restoredData = parsed && parsed.data ? parsed.data : parsed;
+        if (!restoredData || typeof restoredData !== 'object') {
+          throw new Error('รูปแบบไฟล์บน Server ไม่ถูกต้อง');
+        }
+        if (!confirm(`พบข้อมูลสำรองบน Server (${parsed.updatedAt || 'ล่าสุด'}) ต้องการกู้คืนมาที่เครื่องนี้ใช่หรือไม่?`)) {
+          return;
+        }
+        appState = normalizeParsedState(restoredData);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        saveDailyBackgroundBackup(false);
+        applyThemeState();
+        renderDashboard();
+        closeBackupModal();
+        showToast('ดึงและกู้คืนข้อมูลจาก Server สำเร็จ!');
+      } catch (err) {
+        console.error('Pull from server error:', err);
+        showToast(err?.message || 'ดึงข้อมูลจาก Server ไม่สำเร็จ');
+      }
+    }
+
+    async function getAllDailyBackups() {
+      const mergedMap = new Map();
+
+      // Load from localStorage first
+      try {
+        const idxList = JSON.parse(localStorage.getItem(DAILY_BACKUP_INDEX_KEY) || '[]');
+        if (Array.isArray(idxList)) {
+          idxList.forEach((meta) => {
+            if (!meta || !meta.dateKey) return;
+            try {
+              const rawRec = localStorage.getItem(DAILY_BACKUP_PREFIX + meta.dateKey);
+              if (rawRec) {
+                const parsedRec = JSON.parse(rawRec);
+                if (parsedRec && parsedRec.data) {
+                  mergedMap.set(meta.dateKey, parsedRec);
+                }
+              }
+            } catch (_) {}
+          });
+        }
+      } catch (_) {}
+
+      // Merge from IndexedDB (newer timestamp wins)
+      const idbRecords = await readAllSnapshotsFromIndexedDB();
+      idbRecords.forEach((rec) => {
+        if (!rec || !rec.dateKey || !rec.data) return;
+        const existing = mergedMap.get(rec.dateKey);
+        if (!existing || (rec.timestamp || 0) >= (existing.timestamp || 0)) {
+          mergedMap.set(rec.dateKey, rec);
+        }
+      });
+
+      return Array.from(mergedMap.values()).sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+    }
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          const norm = normalizeParsedState(parsed);
+          if (hasMeaningfulData(norm)) return norm;
+        }
+        // Fallback 1: recover from latest localStorage daily backup
+        const idxList = JSON.parse(localStorage.getItem(DAILY_BACKUP_INDEX_KEY) || '[]');
+        if (Array.isArray(idxList) && idxList.length > 0) {
+          idxList.sort((a, b) => b.dateKey.localeCompare(a.dateKey));
+          for (const meta of idxList) {
+            const latestRaw = localStorage.getItem(DAILY_BACKUP_PREFIX + meta.dateKey);
+            if (latestRaw) {
+              const latestRec = JSON.parse(latestRaw);
+              if (latestRec && latestRec.data) {
+                const recovered = normalizeParsedState(latestRec.data);
+                if (hasMeaningfulData(recovered)) {
+                  localStorage.setItem(STORAGE_KEY, JSON.stringify(recovered));
+                  return recovered;
+                }
+              }
+            }
+          }
+        }
+        // Fallback 2: scan all localStorage keys for any previous iService/SmartRepair state
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k === STORAGE_KEY) continue;
+          if (k.includes('iservice') || k.includes('smartrepair')) {
+            try {
+              const candidate = JSON.parse(localStorage.getItem(k) || 'null');
+              const dataObj = candidate && candidate.data ? candidate.data : candidate;
+              const normCand = normalizeParsedState(dataObj);
+              if (hasMeaningfulData(normCand)) {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(normCand));
+                return normCand;
+              }
+            } catch (_) {}
+          }
+        }
+        if (raw) return normalizeParsedState(JSON.parse(raw));
+        return structuredClone(DEFAULT_DATA);
+      } catch (e) {
+        console.error('Failed to read localStorage:', e);
+        return structuredClone(DEFAULT_DATA);
+      }
+    }
+
+    async function tryAutoRecoverFromIndexedDBIfEmpty() {
+      if (hasMeaningfulData(appState)) {
+        // Ensure today's background snapshot exists right on startup
+        saveDailyBackgroundBackup(false);
+        return;
+      }
+      const backups = await getAllDailyBackups();
+      const nonEmptyBackup = backups.find((b) => hasMeaningfulData(b.data));
+      if (nonEmptyBackup) {
+        appState = normalizeParsedState(nonEmptyBackup.data);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        applyThemeState();
+        renderDashboard();
+        showToast(`กู้คืนข้อมูลอัตโนมัติจากจุดสำรองวันที่ ${formatThaiDateLabel(nonEmptyBackup.dateKey)} แล้ว`);
+      } else {
+        saveDailyBackgroundBackup(false);
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.error('Failed to save localStorage:', e);
+      }
+      saveDailyBackgroundBackup(false);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatCurrency(val) {
+      const n = Number(val) || 0;
+      return '฿' + n.toLocaleString('th-TH', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function formatThaiDateTime(dateObj = new Date()) {
+      return dateObj.toLocaleString('th-TH', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    }
+
+    let lastRenderedDateKey = getTodayDateKey();
+    function updateClock() {
+      const now = new Date();
+      const clockEl = document.getElementById('live-clock');
+      if (clockEl) {
+        clockEl.textContent = formatThaiDateTime(now);
+      }
+      const currentDateKey = getTodayDateKey(now);
+      if (currentDateKey !== lastRenderedDateKey) {
+        lastRenderedDateKey = currentDateKey;
+        renderDashboard();
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const txt = document.getElementById('toast-text');
+      if (!box || !txt) return;
+      txt.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    function syncRepairsToTransactionsIfMissing() {
+      if (!Array.isArray(appState.repairs) || appState.repairs.length === 0) return;
+      if (!Array.isArray(appState.transactions)) appState.transactions = [];
+      const existingIds = new Set(appState.transactions.map((t) => t.id || t.docNo));
+      let added = false;
+      appState.repairs.forEach((rep) => {
+        const key = rep.id || rep.docNo;
+        if (key && !existingIds.has(key)) {
+          appState.transactions.unshift({
+            ...rep,
+            channel: rep.channel || 'other',
+            method: rep.method || 'cash',
+            dateKey: getTxDateKey(rep),
+          });
+          existingIds.add(key);
+          added = true;
+        }
+      });
+      if (added) {
+        saveAppState();
+      }
+    }
+
+    function computeDailyStats(dateKey) {
+      syncRepairsToTransactionsIfMissing();
+      const txs = (appState.transactions || []).filter((t) => getTxDateKey(t) === dateKey);
+      let cashPos = 0, cashOther = 0, transferPos = 0, transferOther = 0;
+      let repairs = 0, sales = 0, pawns = 0, consignments = 0;
+      let totalCost = 0;
+
+      txs.forEach((tx) => {
+        const amt = Number(tx.total) || 0;
+        const costAmt = Number(tx.cost) || 0;
+        totalCost += costAmt;
+        const isTransfer = tx.method === 'transfer';
+        const isPos = tx.channel === 'pos';
+
+        if (isTransfer) {
+          if (isPos) transferPos += amt;
+          else transferOther += amt;
+        } else {
+          if (isPos) cashPos += amt;
+          else cashOther += amt;
+        }
+
+        const docNo = String(tx.docNo || '');
+        if (docNo.startsWith('REP-')) repairs += 1;
+        else if (docNo.startsWith('POS-')) sales += 1;
+        else if (docNo.startsWith('PWN-')) pawns += 1;
+        else if (docNo.startsWith('CNS-')) consignments += 1;
+      });
+
+      const totalCash = cashPos + cashOther;
+      const totalTransfer = transferPos + transferOther;
+      return {
+        dateKey,
+        txs,
+        cashPos,
+        cashOther,
+        transferPos,
+        transferOther,
+        totalCash,
+        totalTransfer,
+        grandTotal: totalCash + totalTransfer,
+        totalCost,
+        totalProfit: (totalCash + totalTransfer) - totalCost,
+        repairs,
+        sales,
+        pawns,
+        consignments,
+      };
+    }
+
+    function applyThemeState() {
+      const html = document.documentElement;
+      if (appState.darkMode) {
+        html.classList.add('dark');
+        document.body.classList.remove('bg-slate-100', 'text-slate-900');
+        document.body.classList.add('bg-voidBg', 'text-slate-100');
+        document.getElementById('app-shell').classList.remove('bg-slate-50', 'text-slate-900');
+        document.getElementById('app-shell').classList.add('bg-voidBg', 'text-slate-100');
+      } else {
+        html.classList.remove('dark');
+        document.body.classList.remove('bg-voidBg', 'text-slate-100');
+        document.body.classList.add('bg-slate-100', 'text-slate-900');
+        document.getElementById('app-shell').classList.remove('bg-voidBg', 'text-slate-100');
+        document.getElementById('app-shell').classList.add('bg-slate-50', 'text-slate-900');
+      }
+    }
+
+    function toggleThemeMode() {
+      appState.darkMode = !appState.darkMode;
+      saveAppState();
+      applyThemeState();
+      showToast(appState.darkMode ? 'โหมดมืด (Dark Mode)' : 'โหมดสว่าง (Light Mode)');
+    }
+
+    function toggleCloudSync() {
+      appState.cloudOnline = !appState.cloudOnline;
+      saveAppState();
+      renderCloudBadge();
+      showToast(appState.cloudOnline ? 'ซิงค์คลาวด์ออนไลน์แล้ว' : 'เปลี่ยนเป็นโหมดออฟไลน์');
+    }
+
+    function renderCloudBadge() {
+      const btn = document.getElementById('cloud-status-btn');
+      const dot = document.getElementById('cloud-dot');
+      const text = document.getElementById('cloud-text');
+      if (!btn || !dot || !text) return;
+      if (appState.cloudOnline) {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-[#0d2418] text-[#22c55e] border border-[#22c55e]/35 shadow-sm transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-[#22c55e] inline-block';
+        text.textContent = 'คลาวด์';
+      } else {
+        btn.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 border border-slate-700 shadow-sm transition active:scale-95';
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500 inline-block';
+        text.textContent = 'ออฟไลน์';
+      }
+    }
+
+    function selectTab(tabKey) {
+      appState.activeTab = tabKey;
+      saveAppState();
+
+      const tabs = ['home', 'repair', 'history', 'pawn', 'finance'];
+      tabs.forEach((t) => {
+        const btn = document.getElementById(`tab-${t}`);
+        const lbl = document.getElementById(`tab-label-${t}`);
+        if (!btn) return;
+        if (t === tabKey) {
+          btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-extrabold bg-[#8b5cf6]/20 text-purple-300 border border-[#8b5cf6]/40 transition active:scale-95';
+          if (lbl) lbl.classList.remove('hidden');
+        } else {
+          btn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-2xl text-xs font-bold text-slate-400 hover:text-white transition active:scale-95';
+          if (lbl) lbl.classList.add('hidden');
+        }
+      });
+
+      if (tabKey === 'repair') openActionModal('repair');
+      else if (tabKey === 'history') openRepairHistoryModal();
+      else if (tabKey === 'pawn') openActionModal('pawn');
+      else if (tabKey === 'finance') openDailyReportModal();
+    }
+
+    function openActionModal(type) {
+      const modal = document.getElementById('action-modal');
+      const titleEl = document.getElementById('action-modal-title');
+      const forms = ['repair', 'pos', 'pawn', 'consignment'];
+
+      forms.forEach((f) => {
+        const el = document.getElementById(`form-${f}`);
+        if (el) el.classList.toggle('hidden', f !== type);
+      });
+
+      const titles = {
+        repair: '🔧 รับงานซ่อมมือถือ (Repair Intake)',
+        pos: '🛒 ขายสินค้าหน้าร้าน (POS)',
+        pawn: '⭐ รับฝากจำนำ (Pawn Intake)',
+        consignment: '📱 สินค้ามือสอง (Second-Hand)',
+      };
+      titleEl.textContent = titles[type] || 'ทำรายการ';
+
+      if (type === 'pos') {
+        renderPosCatalogAndCart();
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeActionModal() {
+      const modal = document.getElementById('action-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // DAILY REPORT (DAY-BY-DAY SUMMARY) FUNCTIONS
+    function openDailyReportModal(dateKey) {
+      selectedReportDate = dateKey || getTodayDateKey();
+      const input = document.getElementById('daily-report-date');
+      if (input) input.value = selectedReportDate;
+      renderDailyReport();
+      const modal = document.getElementById('daily-report-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDailyReportModal() {
+      const modal = document.getElementById('daily-report-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function setDailyReportDate(dateKey) {
+      selectedReportDate = dateKey;
+      const input = document.getElementById('daily-report-date');
+      if (input) input.value = selectedReportDate;
+      renderDailyReport();
+    }
+
+    function renderDailyReport() {
+      const input = document.getElementById('daily-report-date');
+      if (input && input.value) {
+        selectedReportDate = input.value;
+      }
+
+      const todayKey = getTodayDateKey();
+      const dateSet = new Set([todayKey]);
+      (appState.transactions || []).forEach((tx) => dateSet.add(getTxDateKey(tx)));
+      const sortedDates = Array.from(dateSet).sort((a, b) => b.localeCompare(a));
+
+      const chipsEl = document.getElementById('daily-report-chips');
+      if (chipsEl) {
+        chipsEl.innerHTML = sortedDates
+          .slice(0, 14)
+          .map((dk) => {
+            const active = dk === selectedReportDate;
+            const label = dk === todayKey ? 'วันนี้' : dk.slice(5);
+            return `
+              <button
+                type="button"
+                onclick="setDailyReportDate('${dk}')"
+                class="px-2.5 py-1 rounded-full text-[10.5px] font-bold shrink-0 border transition ${
+                  active
+                    ? 'bg-amber-400 text-slate-950 border-amber-300'
+                    : 'bg-cardElevated text-slate-300 border-white/10 hover:border-amber-400/50'
+                }"
+              >
+                ${escapeHtml(label)}
+              </button>
+            `;
+          })
+          .join('');
+      }
+
+      const stats = computeDailyStats(selectedReportDate);
+      const statsEl = document.getElementById('daily-report-stats');
+      if (statsEl) {
+        statsEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[10.5px] text-slate-400">${escapeHtml(formatThaiDateLabel(selectedReportDate))}</div>
+              <div class="text-xl font-extrabold text-white mt-0.5">${formatCurrency(stats.grandTotal)}</div>
+            </div>
+            <div class="text-right text-[10.5px] text-slate-300 space-y-0.5">
+              <div>รวม <span class="font-bold text-white">${stats.txs.length}</span> บิล</div>
+              <div>ซ่อม <span class="font-bold text-fuchsia-300">${stats.repairs}</span> • ขาย <span class="font-bold text-pink-300">${stats.sales}</span> • จำนำ <span class="font-bold text-amber-300">${stats.pawns}</span></div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-white/10 text-[11px]">
+            <div class="rounded-xl p-2 bg-[#0d2219] border border-[#22c55e]/30">
+              <div class="text-[#4ade80] font-bold">💵 เงินสด</div>
+              <div class="text-white font-extrabold mt-0.5">${formatCurrency(stats.totalCash)}</div>
+            </div>
+            <div class="rounded-xl p-2 bg-[#0e1b33] border border-[#3b82f6]/30">
+              <div class="text-[#60a5fa] font-bold">💳 โอนบัญชี</div>
+              <div class="text-white font-extrabold mt-0.5">${formatCurrency(stats.totalTransfer)}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      const listEl = document.getElementById('daily-report-list');
+      if (listEl) {
+        if (stats.txs.length === 0) {
+          listEl.innerHTML = `
+            <div class="text-center py-6 px-3 rounded-2xl bg-cardElevated/50 border border-white/5 text-xs text-slate-400">
+              ไม่มีรายการรับเงินในวันที่ ${escapeHtml(formatThaiDateLabel(selectedReportDate))}
+            </div>
+          `;
+        } else {
+          listEl.innerHTML = stats.txs
+            .map((tx) => {
+              const whoParts = [];
+              if (tx.customer) whoParts.push(escapeHtml(tx.customer));
+              if (tx.phone) whoParts.push(`📞 ${escapeHtml(tx.phone)}`);
+              const whoLine = whoParts.length > 0 ? whoParts.join(' • ') : 'ลูกค้าทั่วไป';
+
+              return `
+                <button
+                  type="button"
+                  onclick="closeDailyReportModal(); openTransactionById('${escapeHtml(tx.id)}');"
+                  class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl bg-cardElevated/85 hover:bg-cardElevated border border-white/10 hover:border-amber-400/40 transition active:scale-[0.99]"
+                >
+                  <div class="min-w-0 pr-2">
+                    <div class="text-xs font-bold text-white truncate">${escapeHtml(tx.title)}</div>
+                    <div class="text-[10.5px] text-slate-400 mt-0.5 truncate">
+                      <span class="font-mono text-purple-300">${escapeHtml(tx.docNo)}</span> • ${whoLine}
+                    </div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">
+                      ${escapeHtml(tx.createdAt || '')} • ${tx.method === 'transfer' ? '💳 โอนบัญชี' : '💵 เงินสด'}
+                    </div>
+                  </div>
+                  <div class="text-xs font-extrabold text-emerald-400 shrink-0">${formatCurrency(tx.total)}</div>
+                </button>
+              `;
+            })
+            .join('');
+        }
+      }
+    }
+
+    function openRepairHistoryModal() {
+      const modal = document.getElementById('repair-history-modal');
+      const searchInput = document.getElementById('repair-history-search');
+      if (searchInput) searchInput.value = '';
+      renderRepairHistoryList();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeRepairHistoryModal() {
+      const modal = document.getElementById('repair-history-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderRepairHistoryList() {
+      const listEl = document.getElementById('repair-history-list');
+      const summaryEl = document.getElementById('repair-history-summary');
+      const query = (document.getElementById('repair-history-search')?.value || '').trim().toLowerCase();
+
+      const allRepairs = Array.isArray(appState.repairs) ? appState.repairs : [];
+      const totalRepairSpend = allRepairs.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+
+      if (summaryEl) {
+        summaryEl.textContent = `บันทึกในเครื่อง ${allRepairs.length} งาน • ยอดรวม ${formatCurrency(totalRepairSpend)}`;
+      }
+
+      const filtered = query
+        ? allRepairs.filter((r) => {
+            const haystack = [
+              r.docNo,
+              r.customer,
+              r.phone,
+              r.model,
+              r.issue,
+              r.title,
+              r.createdAt,
+            ]
+              .filter(Boolean)
+              .join(' ')
+              .toLowerCase();
+            return haystack.includes(query);
+          })
+        : allRepairs;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-6 px-3 rounded-2xl bg-cardElevated/60 border border-white/5 space-y-2">
+            <div class="text-xs font-bold text-slate-300">
+              ${query ? 'ไม่พบประวัติการซ่อมที่ตรงกับคำค้นหา' : 'ยังไม่มีประวัติการซ่อมในรายการ'}
+            </div>
+            <p class="text-[11px] text-slate-400">
+              เมื่อกด "รับงานซ่อม" และบันทึก ระบบจะเก็บชื่อ เบอร์โทร วันที่ รุ่น อาการ และยอดเงินไว้ให้ค้นหาย้อนหลังที่นี่ครับ
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      const visitCountMap = {};
+      allRepairs.forEach((r) => {
+        const key = (r.phone || r.customer || '').trim().toLowerCase();
+        if (key) visitCountMap[key] = (visitCountMap[key] || 0) + 1;
+      });
+
+      listEl.innerHTML = filtered
+        .map((r) => {
+          const key = (r.phone || r.customer || '').trim().toLowerCase();
+          const visits = key ? visitCountMap[key] || 1 : 1;
+          const phoneDisplay = r.phone ? `📞 ${escapeHtml(r.phone)}` : '📞 ไม่ระบุเบอร์โทร';
+          const modelIssue = r.model || r.issue
+            ? `${escapeHtml(r.model || '')}${r.model && r.issue ? ' • ' : ''}${escapeHtml(r.issue || '')}`
+            : escapeHtml(r.title || '-');
+
+          return `
+            <div class="p-3 rounded-2xl bg-cardElevated/90 border border-white/10 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-extrabold text-white">${escapeHtml(r.customer || 'ลูกค้าทั่วไป')}</span>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+                      มาซ่อม ${visits} ครั้ง
+                    </span>
+                  </div>
+                  <div class="text-[11px] font-semibold text-emerald-300 mt-0.5">${phoneDisplay}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-extrabold text-emerald-400">${formatCurrency(r.total)}</div>
+                  <div class="font-mono text-[10px] text-purple-300">${escapeHtml(r.docNo)}</div>
+                </div>
+              </div>
+
+              <div class="text-[11.5px] text-slate-200 bg-black/20 rounded-xl px-2.5 py-1.5">
+                🔧 ${modelIssue}
+              </div>
+
+              <div class="flex items-center justify-between text-[10.5px] text-slate-400 pt-0.5">
+                <span>📅 ${escapeHtml(r.createdAt || '')} • ${r.method === 'transfer' ? '💳 โอนบัญชี' : '💵 เงินสด'}</span>
+                <button
+                  type="button"
+                  onclick="openRepairDocById('${escapeHtml(r.id)}')"
+                  class="px-2.5 py-1 rounded-lg font-bold text-purple-200 bg-purple-600/30 hover:bg-purple-600/50 border border-purple-400/30 transition active:scale-95"
+                >
+                  🖨️ ดู/พิมพ์บิล
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function openRepairDocById(id) {
+      const found =
+        (appState.repairs || []).find((r) => r.id === id) ||
+        (appState.transactions || []).find((t) => t.id === id);
+      if (found) {
+        closeRepairHistoryModal();
+        openReceiptModal(found, '80mm');
+      }
+    }
+
+    function addTransactionRecord(doc) {
+      const now = new Date();
+      if (!doc.timestamp) doc.timestamp = now.getTime();
+      if (!doc.dateKey) doc.dateKey = getTodayDateKey(now);
+
+      const amt = Number(doc.total) || 0;
+      const method = doc.method === 'transfer' ? 'transfer' : 'cash';
+      const channel = doc.channel === 'pos' ? 'pos' : 'other';
+
+      if (amt > 0) {
+        if (method === 'transfer') {
+          if (channel === 'pos') appState.payments.transferPos += amt;
+          else appState.payments.transferOther += amt;
+        } else {
+          if (channel === 'pos') appState.payments.cashPos += amt;
+          else appState.payments.cashOther += amt;
+        }
+      }
+
+      appState.transactions.unshift(doc);
+      if (appState.transactions.length > 500) {
+        appState.transactions = appState.transactions.slice(0, 500);
+      }
+      activeReceiptDoc = doc;
+      saveAppState();
+      renderDashboard();
+    }
+
+    function submitRepairIntake(e) {
+      e.preventDefault();
+      const customer = document.getElementById('r-customer').value.trim();
+      const phone = document.getElementById('r-phone').value.trim();
+      const model = document.getElementById('r-model').value.trim();
+      const issue = document.getElementById('r-issue').value.trim();
+      const price = Number(document.getElementById('r-price').value) || 0;
+      const cost = Number(document.getElementById('r-cost')?.value) || 0;
+      const method = document.getElementById('r-method').value;
+      const shouldPrint = document.getElementById('r-print-after').checked;
+
+      const now = new Date();
+      appState.counters.repairs += 1;
+      const docNo = 'REP-' + String(now.getTime()).slice(-6);
+      const doc = {
+        id: docNo,
+        docNo,
+        docTypeLabel: 'ใบรับงานซ่อม (REPAIR TICKET)',
+        title: `ซ่อม ${model} (${issue})`,
+        customer,
+        phone,
+        model,
+        issue,
+        method,
+        channel: 'other',
+        timestamp: now.getTime(),
+        dateKey: getTodayDateKey(now),
+        createdAt: formatThaiDateTime(now),
+        items: [{ name: `${model} — ${issue}`, qty: 1, price }],
+        total: price,
+        cost: cost,
+        profit: price - cost,
+      };
+
+      appState.repairs.unshift(doc);
+      addTransactionRecord(doc);
+      e.target.reset();
+      document.getElementById('r-price').value = '1500';
+      if (document.getElementById('r-cost')) document.getElementById('r-cost').value = '0';
+      closeActionModal();
+      showToast(`บันทึกใบรับซ่อม ${docNo} แล้ว`);
+
+      if (shouldPrint) {
+        openReceiptModal(doc, '80mm');
+      }
+    }
+
+    function renderPosCatalogAndCart() {
+      const catEl = document.getElementById('pos-catalog');
+      catEl.innerHTML = appState.catalog
+        .map((item) => {
+          const stockQty = Number(item.qty) || 0;
+          const outOfStock = stockQty <= 0;
+          return `
+        <button type="button" ${outOfStock ? 'disabled' : `onclick="addPosItem('${escapeHtml(item.id)}')"`} class="text-left p-2.5 rounded-xl bg-cardElevated border ${outOfStock ? 'border-rose-500/30 opacity-50 cursor-not-allowed' : 'border-white/10 hover:border-pink-400/60 active:scale-95'} transition">
+          <div class="flex items-center justify-between gap-1">
+            <span class="text-[10px] font-bold text-pink-400 truncate">${escapeHtml(item.tag)}</span>
+            <span class="text-[9.5px] font-bold px-1.5 py-0.5 rounded-full ${stockQty <= 0 ? 'bg-rose-500/20 text-rose-300' : stockQty <= 3 ? 'bg-amber-500/20 text-amber-300' : 'bg-cyan-500/20 text-cyan-300'}">คงเหลือ ${stockQty}</span>
+          </div>
+          <div class="text-xs font-bold text-white truncate mt-0.5">${escapeHtml(item.name)}</div>
+          <div class="text-xs font-extrabold text-emerald-400 mt-1">${formatCurrency(item.price)}</div>
+        </button>
+      `;
+        })
+        .join('');
+
+      const cartList = document.getElementById('pos-cart-list');
+      const qtySpan = document.getElementById('pos-cart-qty');
+      const totalSpan = document.getElementById('pos-cart-total');
+
+      const totalQty = appState.cart.reduce((s, c) => s + c.qty, 0);
+      const totalAmt = appState.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const totalCost = appState.cart.reduce((s, c) => s + (Number(c.cost) || 0) * c.qty, 0);
+
+      qtySpan.textContent = totalQty;
+      totalSpan.textContent = formatCurrency(totalAmt);
+
+      if (appState.cart.length === 0) {
+        cartList.innerHTML = `<p class="text-slate-500 text-center py-1">ยังไม่มีสินค้าในตะกร้า</p>`;
+      } else {
+        cartList.innerHTML = appState.cart
+          .map(
+            (c) => `
+          <div class="flex items-center justify-between">
+            <span>${escapeHtml(c.name)} x${c.qty}</span>
+            <span class="font-bold text-white">${formatCurrency(c.price * c.qty)}</span>
+          </div>
+        `
+          )
+          .join('');
+      }
+    }
+
+    function addPosItem(id) {
+      const prod = appState.catalog.find((p) => p.id === id);
+      if (!prod) return;
+      const stockQty = Number(prod.qty) || 0;
+      const found = appState.cart.find((c) => c.id === id);
+      const nextQty = (found ? found.qty : 0) + 1;
+      if (nextQty > stockQty) {
+        showToast(`สต๊อก "${prod.name}" ไม่พอ (คงเหลือ ${stockQty} ชิ้น)`);
+        return;
+      }
+      if (found) found.qty += 1;
+      else appState.cart.push({ ...prod, qty: 1 });
+      saveAppState();
+      renderPosCatalogAndCart();
+    }
+
+    function clearPosCart() {
+      appState.cart = [];
+      saveAppState();
+      renderPosCatalogAndCart();
+    }
+
+    function checkoutPosSale() {
+      if (appState.cart.length === 0) {
+        showToast('กรุณาเลือกสินค้าก่อนชำระเงิน');
+        return;
+      }
+      const now = new Date();
+      const totalAmt = appState.cart.reduce((s, c) => s + c.price * c.qty, 0);
+      const totalCost = appState.cart.reduce((s, c) => s + (Number(c.cost) || 0) * c.qty, 0);
+      const customer = document.getElementById('pos-customer').value.trim() || 'ลูกค้าหน้าร้าน';
+      const phone = document.getElementById('pos-phone').value.trim();
+      const method = document.getElementById('pos-method').value;
+      const docNo = 'POS-' + String(now.getTime()).slice(-6);
+
+      appState.counters.sales += 1;
+      const doc = {
+        id: docNo,
+        docNo,
+        docTypeLabel: 'ใบเสร็จรับเงิน',
+        title: `ขาย POS: ${appState.cart.map((c) => `${c.name} x${c.qty}`).join(', ')}`,
+        customer,
+        phone,
+        method,
+        channel: 'pos',
+        timestamp: now.getTime(),
+        dateKey: getTodayDateKey(now),
+        createdAt: formatThaiDateTime(now),
+        items: appState.cart.map((c) => ({ name: c.name, qty: c.qty, price: c.price, cost: Number(c.cost) || 0 })),
+        total: totalAmt,
+        cost: totalCost,
+        profit: totalAmt - totalCost,
+      };
+
+      // Deduct sold quantities from stock catalog
+      appState.cart.forEach((cartItem) => {
+        const prod = appState.catalog.find((p) => p.id === cartItem.id);
+        if (prod) {
+          prod.qty = Math.max(0, (Number(prod.qty) || 0) - (Number(cartItem.qty) || 0));
+        }
+      });
+
+      appState.cart = [];
+      document.getElementById('pos-customer').value = '';
+      document.getElementById('pos-phone').value = '';
+      addTransactionRecord(doc);
+      closeActionModal();
+      openReceiptModal(doc, '80mm');
+    }
+
+    function submitPawnIntake(e) {
+      e.preventDefault();
+      const now = new Date();
+      const customer = document.getElementById('p-customer').value.trim() || 'ผู้ฝากจำนำ';
+      const phone = document.getElementById('p-phone').value.trim();
+      const item = document.getElementById('p-item').value.trim();
+      const amount = Number(document.getElementById('p-amount').value) || 0;
+      const rate = document.getElementById('p-rate').value.trim() || '2% ต่อเดือน';
+      const method = document.getElementById('p-method').value;
+      const shouldPrint = document.getElementById('p-print-after').checked;
+
+      appState.counters.pawns += 1;
+      const docNo = 'PWN-' + String(now.getTime()).slice(-6);
+      const doc = {
+        id: docNo,
+        docNo,
+        docTypeLabel: 'ตั๋วรับฝากจำนำ (PAWN SLIP)',
+        title: `จำนำ: ${item} (${rate})`,
+        customer,
+        phone,
+        method,
+        channel: 'other',
+        timestamp: now.getTime(),
+        dateKey: getTodayDateKey(now),
+        createdAt: formatThaiDateTime(now),
+        items: [{ name: `${item} [${rate}]`, qty: 1, price: amount }],
+        total: amount,
+      };
+
+      appState.pawns.unshift(doc);
+      addTransactionRecord(doc);
+      e.target.reset();
+      document.getElementById('p-amount').value = '500';
+      document.getElementById('p-rate').value = '2% ต่อเดือน';
+      closeActionModal();
+      showToast(`บันทึกตั๋วจำนำ ${docNo} แล้ว`);
+
+      if (shouldPrint) {
+        openReceiptModal(doc, '80mm');
+      }
+    }
+
+    function submitConsignmentIntake(e) {
+      e.preventDefault();
+      const now = new Date();
+      const customer = document.getElementById('c-customer').value.trim() || 'ลูกค้าทั่วไป';
+      const phone = document.getElementById('c-phone').value.trim();
+      const item = document.getElementById('c-item').value.trim();
+      const price = Number(document.getElementById('c-price').value) || 0;
+      const commission = Number(document.getElementById('c-commission').value) || 0;
+      const method = document.getElementById('c-method').value;
+      const shouldPrint = document.getElementById('c-print-after').checked;
+
+      const feeAmount = Math.round((price * commission) / 100);
+      const docNo = 'CNS-' + String(now.getTime()).slice(-6);
+      const doc = {
+        id: docNo,
+        docNo,
+        docTypeLabel: 'ใบเสร็จสินค้ามือสอง (SECOND-HAND)',
+        title: `สินค้ามือสอง: ${item} (ราคา ${formatCurrency(price)})`,
+        customer,
+        phone,
+        method,
+        channel: 'other',
+        timestamp: now.getTime(),
+        dateKey: getTodayDateKey(now),
+        createdAt: formatThaiDateTime(now),
+        items: [
+          { name: `สินค้ามือสอง: ${item}`, qty: 1, price: 0 },
+          { name: `ค่าดำเนินการ/คอมมิชชั่น (${commission}%)`, qty: 1, price: feeAmount },
+        ],
+        total: feeAmount,
+      };
+
+      appState.consignments.unshift(doc);
+      addTransactionRecord(doc);
+      e.target.reset();
+      document.getElementById('c-price').value = '18500';
+      document.getElementById('c-commission').value = '5';
+      closeActionModal();
+      showToast(`บันทึกรายการสินค้ามือสอง ${docNo} แล้ว`);
+
+      if (shouldPrint) {
+        openReceiptModal(doc, '80mm');
+      }
+    }
+
+    function buildReceiptHtml(doc, mode) {
+      if (mode === 'summary') {
+        const stats = computeDailyStats(selectedReportDate || getTodayDateKey());
+        return `
+          <div class="space-y-1.5 text-slate-900">
+            <div class="text-center border-b border-dashed border-slate-400 pb-1.5">
+              ${appState.shopLogo ? `<img src="${appState.shopLogo}" alt="โลโก้" class="w-10 h-10 object-contain mx-auto mb-1 rounded" />` : ''}
+            <div class="text-xs font-extrabold">${escapeHtml(appState.shopName)}</div>
+              <div class="text-[9px] text-slate-600 leading-tight">${escapeHtml(appState.shopAddress || 'เลขที่ 114 ต.นาอาน อ.เมืองเลย จ.เลย 42000')}</div>
+              <div class="text-[9px] text-slate-600 leading-tight">โทร. ${escapeHtml(appState.shopPhone || '0801088779')}</div>
+              <div class="text-[10px] font-bold text-slate-700 pt-0.5">สรุปรายรับประจำวัน (DAILY SUMMARY)</div>
+              <div class="text-[9.5px] font-bold text-slate-800">${escapeHtml(formatThaiDateLabel(stats.dateKey))}</div>
+              <div class="text-[9px] text-slate-500">พิมพ์เมื่อ: ${escapeHtml(formatThaiDateTime(new Date()))}</div>
+            </div>
+
+            <div class="space-y-0.5 text-[10px]">
+              <div class="flex justify-between"><span>งานซ่อมในวัน:</span><span class="font-bold">${stats.repairs} งาน</span></div>
+              <div class="flex justify-between"><span>ยอดขายหน้าร้าน (POS):</span><span class="font-bold">${stats.sales} บิล</span></div>
+              <div class="flex justify-between"><span>รายการจำนำ:</span><span class="font-bold">${stats.pawns} รายการ</span></div>
+              <div class="flex justify-between"><span>รายการสินค้ามือสอง:</span><span class="font-bold">${stats.consignments} รายการ</span></div>
+            </div>
+
+            <div class="border-t border-dashed border-slate-400 pt-1.5 space-y-0.5 text-[10px]">
+              <div class="font-bold">แยกตามช่องทางรับเงิน</div>
+              <div class="flex justify-between"><span>💵 เงินสด (ขายหน้าร้าน):</span><span>${formatCurrency(stats.cashPos)}</span></div>
+              <div class="flex justify-between"><span>💵 เงินสด (ซ่อม/จำนำ/มือสอง):</span><span>${formatCurrency(stats.cashOther)}</span></div>
+              <div class="flex justify-between font-bold"><span>รวมรับชำระเงินสด:</span><span>${formatCurrency(stats.totalCash)}</span></div>
+              <div class="flex justify-between pt-0.5"><span>💳 โอนบัญชี (ขายหน้าร้าน):</span><span>${formatCurrency(stats.transferPos)}</span></div>
+              <div class="flex justify-between"><span>💳 โอนบัญชี (ซ่อม/จำนำ/มือสอง):</span><span>${formatCurrency(stats.transferOther)}</span></div>
+              <div class="flex justify-between font-bold"><span>รวมรับโอนผ่านบัญชี:</span><span>${formatCurrency(stats.totalTransfer)}</span></div>
+            </div>
+
+            <div class="border-t border-b border-slate-900 py-1.5 flex justify-between items-center text-[11px] font-extrabold">
+              <span>ยอดรายรับสุทธิประจำวัน</span>
+              <span>${formatCurrency(stats.grandTotal)}</span>
+            </div>
+
+            <div class="text-center text-[9.5px] text-slate-600">
+              ${escapeHtml(appState.version)}
+            </div>
+          </div>
+        `;
+      }
+
+      const targetDoc = doc || activeReceiptDoc || {
+        docNo: 'SAMPLE',
+        docTypeLabel: 'ใบเสร็จรับเงิน',
+        title: 'รายการตัวอย่าง',
+        customer: 'ลูกค้าทั่วไป',
+        phone: '',
+        method: 'cash',
+        createdAt: formatThaiDateTime(new Date()),
+        items: [{ name: 'บริการ / สินค้าหน้าร้าน', qty: 1, price: 0 }],
+        total: 0,
+      };
+
+      const rowsHtml = (targetDoc.items || [])
+        .map(
+          (it) => `
+        <div class="flex justify-between gap-2 text-[10px]">
+          <span class="break-words">${escapeHtml(it.name)} x${it.qty || 1}</span>
+          <span class="font-bold shrink-0">${formatCurrency((it.price || 0) * (it.qty || 1))}</span>
+        </div>
+      `
+        )
+        .join('');
+
+      return `
+        <div class="space-y-1.5 text-slate-900">
+          <div class="text-center border-b border-dashed border-slate-400 pb-1.5">
+            <div class="text-xs font-extrabold">${escapeHtml(appState.shopName)}</div>
+            <div class="text-[9px] text-slate-600 leading-tight">${escapeHtml(appState.shopAddress || 'เลขที่ 114 ต.นาอาน อ.เมืองเลย จ.เลย 42000')}</div>
+            <div class="text-[9px] text-slate-600 leading-tight">โทร. ${escapeHtml(appState.shopPhone || '0801088779')}</div>
+            <div class="text-[10px] font-bold text-slate-700 pt-0.5">${escapeHtml(String(targetDoc.docTypeLabel || '').replace(/\s*\/\s*(POS\s*)?80mm/gi, '').replace(/\s*(POS\s*)?80mm/gi, '').trim())}</div>
+            <div class="text-[9.5px] text-slate-600">เลขที่: <span class="font-mono font-bold">${escapeHtml(targetDoc.docNo)}</span></div>
+            <div class="text-[9.5px] text-slate-600">วันที่: ${escapeHtml(targetDoc.createdAt)}</div>
+          </div>
+
+          <div class="text-[10px] space-y-0.5">
+            <div>ลูกค้า: <span class="font-bold">${escapeHtml(targetDoc.customer || 'ลูกค้าทั่วไป')}</span></div>
+            <div>เบอร์โทร: <span class="font-bold">${escapeHtml(targetDoc.phone || '-')}</span></div>
+            <div>ชำระโดย: <span class="font-bold">${targetDoc.method === 'transfer' ? 'โอนผ่านบัญชี' : 'เงินสด'}</span></div>
+          </div>
+
+          <div class="border-t border-dashed border-slate-400 pt-1.5 space-y-0.5">
+            ${rowsHtml}
+          </div>
+
+          <div class="border-t border-b border-slate-900 py-1.5 flex justify-between items-center text-[11px] font-extrabold">
+            <span>ยอดรวมทั้งสิ้น</span>
+            <span>${formatCurrency(targetDoc.total)}</span>
+          </div>
+
+          <div class="border-t border-dashed border-slate-400 pt-1.5 text-[9.5px] text-slate-800 space-y-0.5 leading-snug">
+            <div class="font-bold text-center">เงื่อนไขการรับประกัน</div>
+            <div>• แบตเตอรี่รับประกัน 1 ปี</div>
+            <div>• หน้าจอรับประกัน 7 วัน</div>
+            <div>• งานซ่อมบอร์ดรับประกัน 30 วัน</div>
+          </div>
+
+          <div class="text-center text-[9.5px] text-slate-600 pt-1">
+            ขอบคุณที่ใช้บริการ ${escapeHtml(appState.shopName)}
+          </div>
+        </div>
+      `;
+    }
+
+    function setPrintMode(mode) {
+      printMode = mode;
+      const btn80 = document.getElementById('mode-btn-80mm');
+      const btnSum = document.getElementById('mode-btn-summary');
+      if (mode === '80mm') {
+        btn80.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-[#8b5cf6] text-white transition';
+        btnSum.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-cardElevated text-slate-300 hover:text-white transition';
+      } else {
+        btnSum.className = 'py-2 px-3 rounded-xl text-xs font-extrabold bg-[#8b5cf6] text-white transition';
+        btn80.className = 'py-2 px-3 rounded-xl text-xs font-bold bg-cardElevated text-slate-300 hover:text-white transition';
+      }
+      renderReceiptPreview();
+    }
+
+    function renderReceiptPreview() {
+      const previewBox = document.getElementById('receipt-preview-box');
+      if (previewBox) {
+        previewBox.innerHTML = buildReceiptHtml(activeReceiptDoc, printMode);
+      }
+    }
+
+    function openReceiptModal(doc, mode = '80mm') {
+      activeReceiptDoc = doc;
+      printMode = mode;
+      setPrintMode(mode);
+      const modal = document.getElementById('print-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function openDailySummaryPrint(dateKey) {
+      selectedReportDate = dateKey || getTodayDateKey();
+      openReceiptModal(activeReceiptDoc, 'summary');
+    }
+
+    function openTransactionById(id) {
+      const found = appState.transactions.find((t) => t.id === id);
+      if (found) {
+        openReceiptModal(found, '80mm');
+      }
+    }
+
+    function closePrintModal() {
+      const modal = document.getElementById('print-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function triggerBrowserPrint() {
+      const printZone = document.getElementById('print-output-zone');
+      printZone.innerHTML = `<div class="thermal-80mm-preview p-2">${buildReceiptHtml(activeReceiptDoc, printMode)}</div>`;
+      printZone.classList.remove('hidden');
+      setTimeout(() => {
+        window.print();
+        setTimeout(() => {
+          printZone.classList.add('hidden');
+        }, 500);
+      }, 150);
+    }
+
+    /**
+     * AIMO 80mm Thermal Bluetooth Printer Driver (Web Bluetooth + ESC/POS)
+     * รองรับภาษาไทย 100% ด้วยการเรนเดอร์เป็นภาพขาว-ดำ (Raster Bit Image: GS v 0)
+     */
+    class AimoPrinterDriver {
+      constructor() {
+        this.device = null;
+        this.server = null;
+        this.writeChar = null;
+        this.serviceUUIDs = [
+          '000018f0-0000-1000-8000-00805f9b34fb',
+          'e7810a71-73ae-499d-8c15-faa9aef0c3f2',
+          '49535343-fe7d-4ae5-8fa9-9fafd205e455',
+          '0000ff00-0000-1000-8000-00805f9b34fb',
+        ];
+        this.paperWidthPx = 576; // 80mm = 576 dots (ถ้าเป็น 58mm เปลี่ยนเป็น 384)
+      }
+
+      async connect() {
+        if (!navigator.bluetooth) {
+          throw new Error('เบราว์เซอร์นี้ไม่รองรับ Web Bluetooth');
+        }
+        if (this.device && this.device.gatt.connected && this.writeChar) {
+          return this.device.name || 'AIMO Printer';
+        }
+        this.device = await navigator.bluetooth.requestDevice({
+          acceptAllDevices: true,
+          optionalServices: this.serviceUUIDs,
+        });
+        this.server = await this.device.gatt.connect();
+        const services = await this.server.getPrimaryServices();
+        for (const service of services) {
+          const chars = await service.getCharacteristics();
+          const found = chars.find(
+            (c) => c.properties.write || c.properties.writeWithoutResponse
+          );
+          if (found) {
+            this.writeChar = found;
+            break;
+          }
+        }
+        if (!this.writeChar) {
+          throw new Error('ไม่พบช่องส่งข้อมูล ESC/POS บนเครื่องพิมพ์');
+        }
+        return this.device.name || 'AIMO Printer';
+      }
+
+      async sendRaw(bytes) {
+        if (!this.writeChar || !this.device?.gatt?.connected) {
+          await this.connect();
+        }
+        const chunkSize = 100;
+        for (let i = 0; i < bytes.length; i += chunkSize) {
+          const slice = bytes.slice(i, i + chunkSize);
+          if (this.writeChar.properties.writeWithoutResponse) {
+            await this.writeChar.writeValueWithoutResponse(slice);
+          } else {
+            await this.writeChar.writeValue(slice);
+          }
+          await new Promise((r) => setTimeout(r, 15));
+        }
+      }
+
+      canvasToEscPosBytes(canvas) {
+        const ctx = canvas.getContext('2d');
+        const width = canvas.width;
+        const height = canvas.height;
+        const imgData = ctx.getImageData(0, 0, width, height).data;
+        const bytesPerRow = Math.ceil(width / 8);
+
+        const header = [
+          0x1b, 0x40, // Initialize printer
+          0x1d, 0x76, 0x30, 0x00, // GS v 0 (Raster bit image normal)
+          bytesPerRow & 0xff, (bytesPerRow >> 8) & 0xff,
+          height & 0xff, (height >> 8) & 0xff,
+        ];
+
+        const data = new Uint8Array(header.length + bytesPerRow * height + 6);
+        data.set(header, 0);
+
+        let offset = header.length;
+        for (let y = 0; y < height; y++) {
+          for (let xByte = 0; xByte < bytesPerRow; xByte++) {
+            let byte = 0;
+            for (let bit = 0; bit < 8; bit++) {
+              const x = xByte * 8 + bit;
+              if (x < width) {
+                const idx = (y * width + x) * 4;
+                const r = imgData[idx];
+                const g = imgData[idx + 1];
+                const b = imgData[idx + 2];
+                const a = imgData[idx + 3];
+                const luminance = a < 128 ? 255 : 0.299 * r + 0.587 * g + 0.114 * b;
+                if (luminance < 180) {
+                  byte |= 0x80 >> bit;
+                }
+              }
+            }
+            data[offset++] = byte;
+          }
+        }
+
+        // Feed 3 lines + Partial cut
+        data[offset++] = 0x0a;
+        data[offset++] = 0x0a;
+        data[offset++] = 0x0a;
+        data[offset++] = 0x1d;
+        data[offset++] = 0x56;
+        data[offset++] = 0x01;
+        return data.slice(0, offset);
+      }
+
+      async printReceiptLines(lines = []) {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+        const padding = 20;
+        const measured = lines.map((line) => {
+          const isObj = typeof line === 'object';
+          const size = isObj && line.size ? line.size : 22;
+          return {
+            text: isObj ? String(line.text ?? '') : String(line ?? ''),
+            bold: Boolean(isObj && line.bold),
+            size,
+            align: isObj && line.align ? line.align : 'left',
+            height: Math.round(size * 1.45),
+          };
+        });
+        const totalHeight = padding * 2 + measured.reduce((s, l) => s + l.height, 0);
+
+        const canvas = document.createElement('canvas');
+        canvas.width = this.paperWidthPx;
+        canvas.height = totalHeight;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#000000';
+        ctx.textBaseline = 'top';
+
+        let y = padding;
+        measured.forEach((l) => {
+          ctx.font = `${l.bold ? 'bold ' : ''}${l.size}px "Noto Sans Thai", sans-serif`;
+          ctx.textAlign = l.align;
+          let x = 16;
+          if (l.align === 'center') x = canvas.width / 2;
+          else if (l.align === 'right') x = canvas.width - 16;
+          ctx.fillText(l.text, x, y);
+          y += l.height;
+        });
+
+        const bytes = this.canvasToEscPosBytes(canvas);
+        await this.sendRaw(bytes);
+      }
+    }
+
+    const aimoPrinter = new AimoPrinterDriver();
+
+    function buildCurrentReceiptLines() {
+      const shopName = appState.shopName || 'นินจา สมาร์ทโฟน';
+      const shopAddr = appState.shopAddress || 'เลขที่ 114 ต.นาอาน อ.เมืองเลย จ.เลย 42000';
+      const shopPhone = appState.shopPhone || '0801088779';
+      const divider = '------------------------------------------';
+
+      if (printMode === 'summary') {
+        const stats = computeDailyStats(selectedReportDate || getTodayDateKey());
+        return [
+          { text: shopName, bold: true, size: 30, align: 'center' },
+          { text: shopAddr, size: 18, align: 'center' },
+          { text: `โทร. ${shopPhone}`, size: 18, align: 'center' },
+          { text: divider, size: 18, align: 'center' },
+          { text: 'สรุปรายรับประจำวัน (DAILY SUMMARY)', bold: true, size: 22, align: 'center' },
+          { text: formatThaiDateLabel(stats.dateKey), bold: true, size: 20, align: 'center' },
+          { text: `พิมพ์เมื่อ: ${formatThaiDateTime(new Date())}`, size: 18, align: 'center' },
+          { text: divider, size: 18, align: 'center' },
+          { text: `งานซ่อม: ${stats.repairs} งาน  |  ขาย POS: ${stats.sales} บิล`, size: 20 },
+          { text: `จำนำ: ${stats.pawns} รายการ  |  มือสอง: ${stats.consignments} รายการ`, size: 20 },
+          { text: divider, size: 18, align: 'center' },
+          { text: `เงินสดรวม: ${formatCurrency(stats.totalCash)}`, bold: true, size: 22 },
+          { text: `โอนบัญชีรวม: ${formatCurrency(stats.totalTransfer)}`, bold: true, size: 22 },
+          { text: divider, size: 18, align: 'center' },
+          { text: `ยอดสุทธิ: ${formatCurrency(stats.grandTotal)}`, bold: true, size: 28, align: 'right' },
+          { text: ' ', size: 10 },
+          { text: appState.version || 'iService Pro v27', size: 18, align: 'center' },
+        ];
+      }
+
+      const doc = activeReceiptDoc || {
+        docNo: 'SAMPLE',
+        docTypeLabel: 'ใบเสร็จรับเงิน',
+        customer: 'ลูกค้าทั่วไป',
+        phone: '',
+        method: 'cash',
+        createdAt: formatThaiDateTime(new Date()),
+        items: [{ name: 'บริการ / สินค้าหน้าร้าน', qty: 1, price: 0 }],
+        total: 0,
+      };
+      const cleanLabel = String(doc.docTypeLabel || '')
+        .replace(/\s*\/\s*(POS\s*)?80mm/gi, '')
+        .replace(/\s*(POS\s*)?80mm/gi, '')
+        .trim();
+
+      return [
+        { text: shopName, bold: true, size: 30, align: 'center' },
+        { text: shopAddr, size: 18, align: 'center' },
+        { text: `โทร. ${shopPhone}`, size: 18, align: 'center' },
+        { text: divider, size: 18, align: 'center' },
+        { text: cleanLabel || 'ใบเสร็จรับเงิน', bold: true, size: 22, align: 'center' },
+        { text: `เลขที่บิล: ${doc.docNo}`, bold: true, size: 20 },
+        { text: `วันที่: ${doc.createdAt}`, size: 19 },
+        { text: `ลูกค้า: ${doc.customer || 'ลูกค้าทั่วไป'}`, size: 20 },
+        { text: `เบอร์โทร: ${doc.phone || '-'}`, size: 20 },
+        { text: `ชำระโดย: ${doc.method === 'transfer' ? 'โอนผ่านบัญชี' : 'เงินสด'}`, size: 20 },
+        { text: divider, size: 18, align: 'center' },
+        ...(doc.items || []).map((it) => ({
+          text: `${it.name} x${it.qty || 1} = ${formatCurrency((it.price || 0) * (it.qty || 1))}`,
+          size: 20,
+        })),
+        { text: divider, size: 18, align: 'center' },
+        { text: `ยอดรวมทั้งสิ้น: ${formatCurrency(doc.total)}`, bold: true, size: 26, align: 'right' },
+        { text: divider, size: 18, align: 'center' },
+        { text: 'เงื่อนไขการรับประกัน', bold: true, size: 19, align: 'center' },
+        { text: '• แบตเตอรี่รับประกัน 1 ปี', size: 18 },
+        { text: '• หน้าจอรับประกัน 7 วัน', size: 18 },
+        { text: '• งานซ่อมบอร์ดรับประกัน 30 วัน', size: 18 },
+        { text: ' ', size: 10 },
+        { text: `ขอบคุณที่ใช้บริการ ${shopName}`, size: 19, align: 'center' },
+      ];
+    }
+
+    async function renderLinesToCanvas(lines = [], paperWidthPx = 576) {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+      const padding = 20;
+      const measured = lines.map((line) => {
+        const isObj = typeof line === 'object';
+        const size = isObj && line.size ? line.size : 22;
+        return {
+          text: isObj ? String(line.text ?? '') : String(line ?? ''),
+          bold: Boolean(isObj && line.bold),
+          size,
+          align: isObj && line.align ? line.align : 'left',
+          height: Math.round(size * 1.45),
+        };
+      });
+      const totalHeight = padding * 2 + measured.reduce((s, l) => s + l.height, 0);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = paperWidthPx;
+      canvas.height = totalHeight;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = '#000000';
+      ctx.textBaseline = 'top';
+
+      let y = padding;
+      measured.forEach((l) => {
+        ctx.font = `${l.bold ? 'bold ' : ''}${l.size}px "Noto Sans Thai", sans-serif`;
+        ctx.textAlign = l.align;
+        let x = 16;
+        if (l.align === 'center') x = canvas.width / 2;
+        else if (l.align === 'right') x = canvas.width - 16;
+        ctx.fillText(l.text, x, y);
+        y += l.height;
+      });
+      return canvas;
+    }
+
+    function uint8ToBase64(bytes) {
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    async function printViaRawBT() {
+      try {
+        showToast('กำลังสร้างรูปใบเสร็จส่งไปยัง RawBT...');
+        const lines = buildCurrentReceiptLines();
+        // ใช้ความกว้าง 576px (80mm) และบีบขนาดภาพให้ไม่ใหญ่เกินลิมิต Intent URL ของ Android
+        const canvas = await renderLinesToCanvas(lines, aimoPrinter.paperWidthPx || 576);
+        const escposBytes = aimoPrinter.canvasToEscPosBytes(canvas);
+        const base64Data = uint8ToBase64(escposBytes);
+
+        // ส่งผ่าน <a> tag และ Android Intent fallback เพื่อแก้ปัญหา Chrome/WebView บล็อก window.location.href
+        const rawbtUrl = `rawbt:base64,${base64Data}`;
+        const a = document.createElement('a');
+        a.href = rawbtUrl;
+        a.style.display = 'none';
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(() => a.remove(), 500);
+
+        showToast('ส่งข้อมูลไปยัง RawBT แล้วครับ (หากไม่เด้ง ลองใช้ปุ่ม "สั่งพิมพ์เลย")');
+      } catch (err) {
+        console.error('RawBT print error:', err);
+        showToast('ส่งไป RawBT ไม่สำเร็จ — ตรวจสอบว่าติดตั้งแอป RawBT แล้ว');
+      }
+    }
+
+
+    async function printViaWebBluetooth() {
+      try {
+        if (!navigator.bluetooth) {
+          showToast('อุปกรณ์นี้ไม่รองรับ Web Bluetooth — ใช้ปุ่มสั่งพิมพ์เลยแทน');
+          return;
+        }
+        showToast('กำลังเชื่อมต่อเครื่องพิมพ์ AIMO ผ่าน Bluetooth...');
+        const printerName = await aimoPrinter.connect();
+
+        const shopName = appState.shopName || 'นินจา สมาร์ทโฟน';
+        const shopAddr = appState.shopAddress || 'เลขที่ 114 ต.นาอาน อ.เมืองเลย จ.เลย 42000';
+        const shopPhone = appState.shopPhone || '0801088779';
+        const divider = '------------------------------------------';
+
+        let lines = [];
+        if (printMode === 'summary') {
+          const stats = computeDailyStats(selectedReportDate || getTodayDateKey());
+          lines = [
+            { text: shopName, bold: true, size: 30, align: 'center' },
+            { text: shopAddr, size: 18, align: 'center' },
+            { text: `โทร. ${shopPhone}`, size: 18, align: 'center' },
+            { text: divider, size: 18, align: 'center' },
+            { text: 'สรุปรายรับประจำวัน (DAILY SUMMARY)', bold: true, size: 22, align: 'center' },
+            { text: formatThaiDateLabel(stats.dateKey), bold: true, size: 20, align: 'center' },
+            { text: `พิมพ์เมื่อ: ${formatThaiDateTime(new Date())}`, size: 18, align: 'center' },
+            { text: divider, size: 18, align: 'center' },
+            { text: `งานซ่อม: ${stats.repairs} งาน  |  ขาย POS: ${stats.sales} บิล`, size: 20 },
+            { text: `จำนำ: ${stats.pawns} รายการ  |  มือสอง: ${stats.consignments} รายการ`, size: 20 },
+            { text: divider, size: 18, align: 'center' },
+            { text: `เงินสดรวม: ${formatCurrency(stats.totalCash)}`, bold: true, size: 22 },
+            { text: `โอนบัญชีรวม: ${formatCurrency(stats.totalTransfer)}`, bold: true, size: 22 },
+            { text: divider, size: 18, align: 'center' },
+            { text: `ยอดสุทธิ: ${formatCurrency(stats.grandTotal)}`, bold: true, size: 28, align: 'right' },
+            { text: ' ', size: 10 },
+            { text: appState.version || 'iService Pro v27', size: 18, align: 'center' },
+          ];
+        } else {
+          const doc = activeReceiptDoc || {
+            docNo: 'SAMPLE',
+            docTypeLabel: 'ใบเสร็จรับเงิน',
+            customer: 'ลูกค้าทั่วไป',
+            phone: '',
+            method: 'cash',
+            createdAt: formatThaiDateTime(new Date()),
+            items: [{ name: 'บริการ / สินค้าหน้าร้าน', qty: 1, price: 0 }],
+            total: 0,
+          };
+          const cleanLabel = String(doc.docTypeLabel || '')
+            .replace(/\s*\/\s*(POS\s*)?80mm/gi, '')
+            .replace(/\s*(POS\s*)?80mm/gi, '')
+            .trim();
+
+          lines = [
+            { text: shopName, bold: true, size: 30, align: 'center' },
+            { text: shopAddr, size: 18, align: 'center' },
+            { text: `โทร. ${shopPhone}`, size: 18, align: 'center' },
+            { text: divider, size: 18, align: 'center' },
+            { text: cleanLabel || 'ใบเสร็จรับเงิน', bold: true, size: 22, align: 'center' },
+            { text: `เลขที่บิล: ${doc.docNo}`, bold: true, size: 20 },
+            { text: `วันที่: ${doc.createdAt}`, size: 19 },
+            { text: `ลูกค้า: ${doc.customer || 'ลูกค้าทั่วไป'}`, size: 20 },
+            { text: `เบอร์โทร: ${doc.phone || '-'}`, size: 20 },
+            { text: `ชำระโดย: ${doc.method === 'transfer' ? 'โอนผ่านบัญชี' : 'เงินสด'}`, size: 20 },
+            { text: divider, size: 18, align: 'center' },
+            ...(doc.items || []).map((it) => ({
+              text: `${it.name} x${it.qty || 1} = ${formatCurrency((it.price || 0) * (it.qty || 1))}`,
+              size: 20,
+            })),
+            { text: divider, size: 18, align: 'center' },
+            { text: `ยอดรวมทั้งสิ้น: ${formatCurrency(doc.total)}`, bold: true, size: 26, align: 'right' },
+            { text: divider, size: 18, align: 'center' },
+            { text: 'เงื่อนไขการรับประกัน', bold: true, size: 19, align: 'center' },
+            { text: '• แบตเตอรี่รับประกัน 1 ปี', size: 18 },
+            { text: '• หน้าจอรับประกัน 7 วัน', size: 18 },
+            { text: '• งานซ่อมบอร์ดรับประกัน 30 วัน', size: 18 },
+            { text: ' ', size: 10 },
+            { text: `ขอบคุณที่ใช้บริการ ${shopName}`, size: 19, align: 'center' },
+          ];
+        }
+
+        await aimoPrinter.printReceiptLines(lines);
+        showToast(`พิมพ์ไปยัง ${printerName} สำเร็จ!`);
+      } catch (err) {
+        console.warn('AIMO Bluetooth print error:', err);
+        showToast('เชื่อมต่อหรือพิมพ์ Bluetooth ไม่สำเร็จ — ใช้ปุ่มสั่งพิมพ์เลยแทนได้ครับ');
+      }
+    }
+
+    async function renderDailyBackupSnapshotsList() {
+      const listEl = document.getElementById('daily-backup-snapshots-list');
+      const statusTextEl = document.getElementById('auto-backup-status-text');
+      if (!listEl) return;
+
+      const backups = await getAllDailyBackups();
+      if (statusTextEl) {
+        if (backups.length > 0) {
+          statusTextEl.textContent = `สำรองอัตโนมัติแล้ว ${backups.length} วัน • อัปเดตล่าสุด: ${backups[0].updatedAt}`;
+        } else {
+          statusTextEl.textContent = 'พร้อมสำรองข้อมูลเบื้องหลังรายวันอัตโนมัติทุกครั้งที่ใช้งาน';
+        }
+      }
+
+      if (backups.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-3 px-2 rounded-xl bg-cardElevated/60 border border-white/5 text-[11px] text-slate-400">
+            ยังไม่มีจุดสำรองรายวัน — กด "+ บันทึกจุดสำรองตอนนี้" ได้เลยครับ
+          </div>
+        `;
+        return;
+      }
+
+      const todayKey = getTodayDateKey();
+      listEl.innerHTML = backups
+        .map((bak) => {
+          const sum = bak.summary || buildSnapshotSummary(bak.data || {});
+          const isToday = bak.dateKey === todayKey;
+          return `
+            <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-cardElevated/90 border border-white/10">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold text-white">${escapeHtml(formatThaiDateLabel(bak.dateKey))}</span>
+                  ${isToday ? '<span class="text-[9.5px] font-bold px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300">วันนี้</span>' : ''}
+                </div>
+                <div class="text-[10px] text-slate-400 mt-0.5 truncate">
+                  บิล ${sum.txCount} • ซ่อม ${sum.repCount} • สต๊อก ${sum.stockCount} • อัปเดต ${escapeHtml(bak.updatedAt || '')}
+                </div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onclick="restoreDailyBackupByDate('${escapeHtml(bak.dateKey)}')"
+                  class="px-2.5 py-1.5 rounded-lg text-[10.5px] font-extrabold text-slate-950 bg-amber-400 hover:bg-amber-300 transition active:scale-95"
+                >
+                  กู้คืน
+                </button>
+                <button
+                  type="button"
+                  onclick="downloadDailyBackupByDate('${escapeHtml(bak.dateKey)}')"
+                  title="ดาวน์โหลดไฟล์วันที่นี้"
+                  class="px-2 py-1.5 rounded-lg text-[10.5px] font-bold text-slate-200 bg-white/10 hover:bg-white/20 transition active:scale-95"
+                >
+                  ⬇️
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    async function triggerManualDailySnapshot() {
+      saveDailyBackgroundBackup(true);
+      await renderDailyBackupSnapshotsList();
+    }
+
+    async function restoreDailyBackupByDate(dateKey) {
+      const backups = await getAllDailyBackups();
+      const target = backups.find((b) => b.dateKey === dateKey);
+      if (!target || !target.data) {
+        showToast('ไม่พบข้อมูลสำรองของวันที่เลือก');
+        return;
+      }
+      if (!confirm(`ต้องการกู้คืนข้อมูลจากจุดสำรองวันที่ ${formatThaiDateLabel(dateKey)} (อัปเดต ${target.updatedAt}) ใช่หรือไม่?`)) {
+        return;
+      }
+      appState = normalizeParsedState(target.data);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      applyThemeState();
+      renderDashboard();
+      closeBackupModal();
+      showToast(`กู้คืนข้อมูลวันที่ ${formatThaiDateLabel(dateKey)} สำเร็จ!`);
+    }
+
+    async function downloadDailyBackupByDate(dateKey) {
+      const backups = await getAllDailyBackups();
+      const target = backups.find((b) => b.dateKey === dateKey);
+      if (!target || !target.data) {
+        showToast('ไม่พบข้อมูลสำรองของวันที่เลือก');
+        return;
+      }
+      try {
+        const blob = new Blob([JSON.stringify(target.data, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `iservice-backup-${dateKey}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`ดาวน์โหลดสำรองวันที่ ${dateKey} เรียบร้อย`);
+      } catch (err) {
+        showToast('ไม่สามารถดาวน์โหลดไฟล์ได้');
+      }
+    }
+
+    function openBackupModal() {
+      const m = document.getElementById('backup-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      renderCloudServerConfigUI();
+      renderDailyBackupSnapshotsList();
+    }
+
+    function closeBackupModal() {
+      const m = document.getElementById('backup-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function exportShopBackupJson() {
+      try {
+        const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `smartrepair-backup-${getTodayDateKey()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast('ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อย');
+      } catch (err) {
+        console.error('Export JSON error:', err);
+        showToast('ไม่สามารถส่งออกไฟล์สำรองได้');
+      }
+    }
+
+    function importShopBackupJson(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(String(e.target?.result || '{}'));
+          if (!parsed || typeof parsed !== 'object') throw new Error('Invalid JSON');
+          appState = {
+            ...structuredClone(DEFAULT_DATA),
+            ...parsed,
+            counters: { ...DEFAULT_DATA.counters, ...(parsed.counters || {}) },
+            payments: { ...DEFAULT_DATA.payments, ...(parsed.payments || {}) },
+            repairs: Array.isArray(parsed.repairs) ? parsed.repairs : [],
+            pawns: Array.isArray(parsed.pawns) ? parsed.pawns : [],
+            consignments: Array.isArray(parsed.consignments) ? parsed.consignments : [],
+            transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+          };
+          saveAppState();
+          applyThemeState();
+          renderDashboard();
+          closeBackupModal();
+          showToast('นำเข้าข้อมูลสำรองสำเร็จ');
+        } catch (err) {
+          console.error('Import JSON error:', err);
+          showToast('ไฟล์สำรองไม่ถูกต้อง');
+        } finally {
+          event.target.value = '';
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function registerDynamicPwaManifest() {
+      try {
+        const manifestObj = {
+          name: 'นินจา สมาร์ทโฟน — iService Pro',
+          short_name: 'iService Pro',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0a0b14',
+          theme_color: '#0a0b14',
+        };
+        const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(blob);
+        const linkEl = document.getElementById('dynamic-pwa-manifest');
+        if (linkEl) linkEl.href = manifestUrl;
+
+        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+          navigator.serviceWorker.getRegistrations().then((regs) => {
+            regs.forEach((reg) => reg.unregister());
+          }).catch(() => {});
+        }
+      } catch (_) {}
+    }
+
+    function resetAppData() {
+      if (!confirm('ยืนยันรีเซ็ตข้อมูลหน้าจอหรือไม่? (ระบบจะสำรองข้อมูลเดิมเก็บไว้ในเมนู "สำรอง" ให้กู้คืนได้เสมอ)')) {
+        return;
+      }
+      // Save safety snapshot before resetting
+      saveDailyBackgroundBackup(false);
+      appState = structuredClone(DEFAULT_DATA);
+      activeReceiptDoc = null;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      applyThemeState();
+      renderDashboard();
+      selectTab('home');
+      showToast('รีเซ็ตข้อมูลเรียบร้อย (กู้คืนข้อมูลเดิมได้ในเมนู "สำรอง")');
+    }
+
+    function renderDashboard() {
+      renderAdminIdentity();
+      renderCloudBadge();
+
+      const todayStats = computeDailyStats(getTodayDateKey());
+      document.getElementById('hero-revenue').textContent = formatCurrency(todayStats.grandTotal);
+
+      document.getElementById('hero-badge').textContent = todayStats.grandTotal > 0 ? '+100% วันนี้' : '0% วันนี้';
+
+      document.getElementById('count-repairs').textContent = todayStats.repairs;
+      document.getElementById('count-sales').textContent = todayStats.sales;
+      document.getElementById('count-pawns').textContent = todayStats.pawns;
+
+      document.getElementById('cash-pos-amount').textContent = formatCurrency(todayStats.cashPos);
+      document.getElementById('cash-other-amount').textContent = formatCurrency(todayStats.cashOther);
+      document.getElementById('transfer-pos-amount').textContent = formatCurrency(todayStats.transferPos);
+      document.getElementById('transfer-other-amount').textContent = formatCurrency(todayStats.transferOther);
+
+      const txList = document.getElementById('tx-list');
+      const txBadge = document.getElementById('tx-badge');
+      txBadge.textContent = `${todayStats.txs.length} บิล`;
+
+      if (todayStats.txs.length === 0) {
+        txList.innerHTML = `
+          <div class="text-center py-3 rounded-xl bg-cardElevated/50 text-[11.5px] text-slate-400">
+            ยังไม่มีบิลรับเงินวันนี้ — กด "ขาย POS" หรือ "รับงานซ่อม" เพื่อสร้างและพิมพ์ใบเสร็จ
+          </div>
+        `;
+      } else {
+        txList.innerHTML = todayStats.txs
+          .map((tx) => {
+            const customerPhoneParts = [];
+            if (tx.customer) customerPhoneParts.push(escapeHtml(tx.customer));
+            if (tx.phone) customerPhoneParts.push(`📞 ${escapeHtml(tx.phone)}`);
+            const customerLine = customerPhoneParts.length > 0
+              ? ` • ${customerPhoneParts.join(' • ')}`
+              : '';
+
+            return `
+              <button
+                type="button"
+                onclick="openTransactionById('${escapeHtml(tx.id)}')"
+                class="w-full text-left flex items-center justify-between px-3 py-2.5 rounded-xl bg-cardElevated/80 hover:bg-cardElevated border border-white/5 hover:border-purple-400/40 transition active:scale-[0.99]"
+              >
+                <div class="min-w-0 pr-2">
+                  <div class="text-xs font-bold text-white truncate">${escapeHtml(tx.title)}</div>
+                  <div class="text-[10.5px] text-slate-400 mt-0.5 truncate">
+                    <span class="font-mono text-purple-300">${escapeHtml(tx.docNo)}</span>${customerLine} • ${tx.method === 'transfer' ? '💳 โอนบัญชี' : '💵 เงินสด'} • 🖨️ พิมพ์
+                  </div>
+                </div>
+                <div class="text-xs font-extrabold text-emerald-400 shrink-0">${formatCurrency(tx.total)}</div>
+              </button>
+            `;
+          })
+          .join('');
+      }
+    }
+
+    // STOCK INVENTORY MANAGEMENT FUNCTIONS
+    let selectedStockCategory = 'ALL';
+
+    function getStockCategories() {
+      if (!Array.isArray(appState.stockCategories) || appState.stockCategories.length === 0) {
+        appState.stockCategories = structuredClone(DEFAULT_DATA.stockCategories);
+      }
+      return appState.stockCategories;
+    }
+
+    function populateStockCategorySelect(selectedVal) {
+      const sel = document.getElementById('stock-item-tag');
+      if (!sel) return;
+      const cats = getStockCategories();
+      sel.innerHTML = cats
+        .map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`)
+        .join('');
+      if (selectedVal && cats.includes(selectedVal)) {
+        sel.value = selectedVal;
+      } else if (cats.length > 0) {
+        sel.value = cats[0];
+      }
+    }
+
+    function toggleCustomCategoryBar() {
+      const bar = document.getElementById('custom-category-bar');
+      if (!bar) return;
+      bar.classList.toggle('hidden');
+      if (!bar.classList.contains('hidden')) {
+        setTimeout(() => document.getElementById('new-stock-category-input')?.focus(), 50);
+      }
+    }
+
+    function addCustomStockCategory(nameOverride) {
+      const input = document.getElementById('new-stock-category-input');
+      const rawName = (nameOverride !== undefined ? nameOverride : (input?.value || '')).trim();
+      if (!rawName) {
+        showToast('กรุณากรอกชื่อหมวดหมู่');
+        return;
+      }
+      const cats = getStockCategories();
+      if (cats.includes(rawName)) {
+        showToast(`มีหมวด "${rawName}" อยู่แล้ว`);
+        selectedStockCategory = rawName;
+      } else {
+        cats.push(rawName);
+        saveAppState();
+        selectedStockCategory = rawName;
+        showToast(`เพิ่มหมวด "${rawName}" แล้ว`);
+      }
+      if (input) input.value = '';
+      populateStockCategorySelect(rawName);
+      renderStockCategoryChips();
+      renderStockList();
+    }
+
+    function promptAddStockCategoryFromForm() {
+      const name = prompt('พิมพ์ชื่อหมวดหมู่ใหม่ (เช่น จอ, แบต, สายชาร์จ, ฟิล์ม):');
+      if (name && name.trim()) {
+        addCustomStockCategory(name.trim());
+      }
+    }
+
+    function selectStockCategoryFilter(cat) {
+      selectedStockCategory = cat;
+      renderStockCategoryChips();
+      renderStockList();
+    }
+
+    function deleteCustomStockCategory(cat, event) {
+      if (event) event.stopPropagation();
+      const cats = getStockCategories();
+      if (cats.length <= 1) {
+        showToast('ต้องมีอย่างน้อย 1 หมวดหมู่');
+        return;
+      }
+      appState.stockCategories = cats.filter((c) => c !== cat);
+      if (selectedStockCategory === cat) selectedStockCategory = 'ALL';
+      saveAppState();
+      populateStockCategorySelect();
+      renderStockCategoryChips();
+      renderStockList();
+      showToast(`ลบหมวด "${cat}" แล้ว`);
+    }
+
+    function renderStockCategoryChips() {
+      const el = document.getElementById('stock-category-chips');
+      if (!el) return;
+      const cats = getStockCategories();
+      const items = Array.isArray(appState.catalog) ? appState.catalog : [];
+      const countMap = {};
+      items.forEach((it) => {
+        const key = it.tag || 'อื่นๆ';
+        countMap[key] = (countMap[key] || 0) + 1;
+      });
+
+      const allChip = `
+        <button
+          type="button"
+          onclick="selectStockCategoryFilter('ALL')"
+          class="px-2.5 py-1 rounded-full text-[10.5px] font-bold shrink-0 border transition ${
+            selectedStockCategory === 'ALL'
+              ? 'bg-cyan-400 text-slate-950 border-cyan-300'
+              : 'bg-cardElevated text-slate-300 border-white/10 hover:border-cyan-400/50'
+          }"
+        >
+          ทั้งหมด (${items.length})
+        </button>
+      `;
+
+      const catChips = cats
+        .map((c) => {
+          const active = selectedStockCategory === c;
+          const cnt = countMap[c] || 0;
+          return `
+            <span class="inline-flex items-center rounded-full shrink-0 border transition ${
+              active
+                ? 'bg-cyan-400 text-slate-950 border-cyan-300'
+                : 'bg-cardElevated text-slate-300 border-white/10 hover:border-cyan-400/50'
+            }">
+              <button
+                type="button"
+                onclick="selectStockCategoryFilter('${escapeHtml(c)}')"
+                class="pl-2.5 pr-1.5 py-1 text-[10.5px] font-bold"
+              >
+                ${escapeHtml(c)} (${cnt})
+              </button>
+              <button
+                type="button"
+                onclick="deleteCustomStockCategory('${escapeHtml(c)}', event)"
+                title="ลบหมวดนี้"
+                class="pr-2 pl-0.5 py-1 text-[10px] opacity-60 hover:opacity-100 font-bold"
+              >
+                ×
+              </button>
+            </span>
+          `;
+        })
+        .join('');
+
+      el.innerHTML = allChip + catChips;
+    }
+
+    function openStockModal() {
+      const search = document.getElementById('stock-search-input');
+      if (search) search.value = '';
+      selectedStockCategory = 'ALL';
+      const bar = document.getElementById('custom-category-bar');
+      if (bar) bar.classList.add('hidden');
+      closeStockForm();
+      populateStockCategorySelect();
+      renderStockCategoryChips();
+      renderStockList();
+      const modal = document.getElementById('stock-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeStockModal() {
+      const modal = document.getElementById('stock-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openStockForm(itemId = null) {
+      const form = document.getElementById('stock-item-form');
+      const title = document.getElementById('stock-form-title');
+      if (!form) return;
+
+      if (itemId) {
+        const item = appState.catalog.find((p) => p.id === itemId);
+        if (!item) return;
+        title.textContent = '✏️ แก้ไขข้อมูลสินค้า';
+        document.getElementById('stock-item-id').value = item.id;
+        document.getElementById('stock-item-name').value = item.name || '';
+        populateStockCategorySelect(item.tag || getStockCategories()[0]);
+        document.getElementById('stock-item-qty').value = Number(item.qty) || 0;
+        document.getElementById('stock-item-cost').value = Number(item.cost) || 0;
+        document.getElementById('stock-item-price').value = Number(item.price) || 0;
+      } else {
+        title.textContent = '➕ เพิ่มสินค้าใหม่เข้าสต๊อก';
+        document.getElementById('stock-item-id').value = '';
+        document.getElementById('stock-item-name').value = '';
+        const defaultCat = selectedStockCategory !== 'ALL' ? selectedStockCategory : getStockCategories()[0];
+        populateStockCategorySelect(defaultCat);
+        document.getElementById('stock-item-qty').value = 1;
+        document.getElementById('stock-item-cost').value = 0;
+        document.getElementById('stock-item-price').value = 0;
+      }
+      form.classList.remove('hidden');
+      setTimeout(() => document.getElementById('stock-item-name').focus(), 60);
+    }
+
+    function closeStockForm() {
+      const form = document.getElementById('stock-item-form');
+      if (form) form.classList.add('hidden');
+    }
+
+    function saveStockItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('stock-item-id').value.trim();
+      const name = document.getElementById('stock-item-name').value.trim();
+      const tag = document.getElementById('stock-item-tag').value;
+      const qty = Math.max(0, parseInt(document.getElementById('stock-item-qty').value, 10) || 0);
+      const cost = Math.max(0, Number(document.getElementById('stock-item-cost').value) || 0);
+      const price = Math.max(0, Number(document.getElementById('stock-item-price').value) || 0);
+
+      if (!name) {
+        showToast('กรุณากรอกชื่อสินค้า');
+        return;
+      }
+
+      if (id) {
+        const idx = appState.catalog.findIndex((p) => p.id === id);
+        if (idx !== -1) {
+          appState.catalog[idx] = { ...appState.catalog[idx], name, tag, qty, cost, price };
+          showToast(`อัปเดต "${name}" แล้ว`);
+        }
+      } else {
+        const newId = 'item-' + Date.now();
+        appState.catalog.unshift({ id: newId, name, tag, qty, cost, price });
+        showToast(`เพิ่ม "${name}" เข้าสต๊อกแล้ว`);
+      }
+
+      saveAppState();
+      closeStockForm();
+      renderStockCategoryChips();
+      renderStockList();
+      renderPosCatalogAndCart();
+    }
+
+    function adjustStockQty(id, delta) {
+      const item = appState.catalog.find((p) => p.id === id);
+      if (!item) return;
+      item.qty = Math.max(0, (Number(item.qty) || 0) + delta);
+      saveAppState();
+      renderStockList();
+      renderPosCatalogAndCart();
+    }
+
+    function deleteStockItem(id) {
+      const item = appState.catalog.find((p) => p.id === id);
+      if (!item) return;
+      appState.catalog = appState.catalog.filter((p) => p.id !== id);
+      appState.cart = appState.cart.filter((c) => c.id !== id);
+      saveAppState();
+      renderStockList();
+      renderPosCatalogAndCart();
+      showToast(`ลบ "${item.name}" ออกจากสต๊อกแล้ว`);
+    }
+
+    function renderStockList() {
+      const listEl = document.getElementById('stock-list');
+      const kpiEl = document.getElementById('stock-kpi-strip');
+      const query = (document.getElementById('stock-search-input')?.value || '').trim().toLowerCase();
+      if (!listEl) return;
+
+      const items = Array.isArray(appState.catalog) ? appState.catalog : [];
+      const totalItems = items.length;
+      const totalPieces = items.reduce((s, it) => s + (Number(it.qty) || 0), 0);
+      const totalCostVal = items.reduce((s, it) => s + (Number(it.cost) || 0) * (Number(it.qty) || 0), 0);
+      const lowStockCount = items.filter((it) => (Number(it.qty) || 0) <= 3).length;
+
+      if (kpiEl) {
+        kpiEl.innerHTML = `
+          <div class="rounded-xl p-2 bg-cardElevated/90 border border-white/10">
+            <div class="text-[10px] text-slate-400">รายการทั้งหมด</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">${totalItems} รุ่น</div>
+            <div class="text-[9.5px] text-cyan-300">รวม ${totalPieces} ชิ้น</div>
+          </div>
+          <div class="rounded-xl p-2 bg-cardElevated/90 border border-white/10">
+            <div class="text-[10px] text-slate-400">มูลค่าทุน</div>
+            <div class="text-xs font-extrabold text-emerald-400 mt-1">${formatCurrency(totalCostVal)}</div>
+          </div>
+          <div class="rounded-xl p-2 bg-cardElevated/90 border border-white/10">
+            <div class="text-[10px] text-slate-400">ใกล้หมด (≤3)</div>
+            <div class="text-sm font-extrabold ${lowStockCount > 0 ? 'text-amber-400' : 'text-slate-300'} mt-0.5">${lowStockCount}</div>
+          </div>
+        `;
+      }
+
+      const filtered = items.filter((it) => {
+        const matchCat = selectedStockCategory === 'ALL' || (it.tag || 'อื่นๆ') === selectedStockCategory;
+        const matchQuery = !query || `${it.name} ${it.tag} ${it.id}`.toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-6 px-3 rounded-2xl bg-cardElevated/60 border border-white/5 text-xs text-slate-400">
+            ${query ? 'ไม่พบสินค้าที่ตรงกับคำค้นหา' : 'ยังไม่มีสินค้าในสต๊อก — กด "+ เพิ่มสินค้า" เพื่อเริ่มต้น'}
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map((it) => {
+          const qty = Number(it.qty) || 0;
+          const profitPerUnit = (Number(it.price) || 0) - (Number(it.cost) || 0);
+          const badgeClass =
+            qty <= 0
+              ? 'bg-rose-500/20 text-rose-300 border-rose-500/30'
+              : qty <= 3
+                ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
+                : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30';
+
+          return `
+            <div class="p-3 rounded-2xl bg-cardElevated/90 border border-white/10 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-extrabold text-white truncate">${escapeHtml(it.name)}</span>
+                    <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full bg-white/10 text-slate-300">${escapeHtml(it.tag || 'ทั่วไป')}</span>
+                  </div>
+                  <div class="text-[10.5px] text-slate-400 mt-1">
+                    ทุน <span class="text-slate-200 font-semibold">${formatCurrency(it.cost)}</span> •
+                    ขาย <span class="text-emerald-400 font-bold">${formatCurrency(it.price)}</span> •
+                    กำไร <span class="text-cyan-300 font-semibold">${formatCurrency(profitPerUnit)}</span>
+                  </div>
+                </div>
+                <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border shrink-0 ${badgeClass}">
+                  ${qty <= 0 ? 'หมดสต๊อก' : `เหลือ ${qty}`}
+                </span>
+              </div>
+
+              <div class="flex items-center justify-between pt-1 border-t border-white/5">
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="adjustStockQty('${escapeHtml(it.id)}', -1)" class="w-7 h-7 rounded-lg bg-voidBg border border-white/10 text-sm font-bold text-slate-200 hover:border-rose-400/50 active:scale-95">-</button>
+                  <span class="w-8 text-center text-xs font-mono font-extrabold text-white">${qty}</span>
+                  <button type="button" onclick="adjustStockQty('${escapeHtml(it.id)}', 1)" class="w-7 h-7 rounded-lg bg-voidBg border border-white/10 text-sm font-bold text-slate-200 hover:border-emerald-400/50 active:scale-95">+</button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button type="button" onclick="openStockForm('${escapeHtml(it.id)}')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/30 transition active:scale-95">แก้ไข</button>
+                  <button type="button" onclick="deleteStockItem('${escapeHtml(it.id)}')" class="px-2.5 py-1 rounded-lg text-[10.5px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 hover:bg-rose-500/30 transition active:scale-95">ลบ</button>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // PIN LOCK LOGIC
+    const PIN_STORAGE_KEY = 'iservice_pro_pin_code';
+    let pinEntry = '';
+
+    const DEFAULT_PIN_CODE = '4481';
+    const RESET_PHONE_NUMBER = '080108879';
+
+    function getStoredPin() {
+      return localStorage.getItem(PIN_STORAGE_KEY) || DEFAULT_PIN_CODE;
+    }
+
+    function openResetPinModal() {
+      document.getElementById('reset-pin-phone-input').value = '';
+      document.getElementById('reset-pin-error').textContent = '';
+      const m = document.getElementById('reset-pin-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => document.getElementById('reset-pin-phone-input').focus(), 100);
+    }
+
+    function closeResetPinModal() {
+      const m = document.getElementById('reset-pin-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function confirmResetPin() {
+      const val = (document.getElementById('reset-pin-phone-input').value || '').replace(/\D/g, '');
+      const errEl = document.getElementById('reset-pin-error');
+      if (val === RESET_PHONE_NUMBER) {
+        localStorage.setItem(PIN_STORAGE_KEY, DEFAULT_PIN_CODE);
+        closeResetPinModal();
+        pinEntry = '';
+        updatePinDots();
+        document.getElementById('pin-message').textContent = '';
+        showToast('รีเซ็ตรหัส PIN กลับเป็นค่าเริ่มต้นเรียบร้อย');
+      } else {
+        errEl.textContent = 'เบอร์โทรศัพท์ไม่ถูกต้อง กรุณาลองใหม่';
+      }
+    }
+
+    function updatePinDots() {
+      const dots = document.querySelectorAll('.pin-dot');
+      dots.forEach((dot, idx) => {
+        if (idx < pinEntry.length) {
+          dot.classList.add('bg-purple-500', 'border-purple-400', 'scale-110');
+          dot.classList.remove('border-slate-600');
+        } else {
+          dot.classList.remove('bg-purple-500', 'border-purple-400', 'scale-110');
+          dot.classList.add('border-slate-600');
+        }
+      });
+    }
+
+    function pinPress(digit) {
+      if (pinEntry.length >= 4) return;
+      pinEntry += digit;
+      document.getElementById('pin-message').textContent = '';
+      updatePinDots();
+
+      if (pinEntry.length === 4) {
+        setTimeout(verifyPin, 120);
+      }
+    }
+
+    function pinBackspace() {
+      if (pinEntry.length === 0) return;
+      pinEntry = pinEntry.slice(0, -1);
+      updatePinDots();
+    }
+
+    function pinClear() {
+      pinEntry = '';
+      document.getElementById('pin-message').textContent = '';
+      updatePinDots();
+    }
+
+    function verifyPin() {
+      const correctPin = getStoredPin();
+      if (pinEntry === correctPin) {
+        const screen = document.getElementById('pin-lock-screen');
+        screen.classList.add('hidden');
+        pinEntry = '';
+        updatePinDots();
+        sessionStorage.setItem('iservice_pro_unlocked', '1');
+        showToast('ปลดล็อคเรียบร้อย');
+      } else {
+        const msg = document.getElementById('pin-message');
+        const dotsBox = document.getElementById('pin-dots-container');
+        msg.textContent = 'รหัส PIN ไม่ถูกต้อง ลองใหม่อีกครั้ง';
+        dotsBox.classList.remove('pin-shake');
+        void dotsBox.offsetWidth;
+        dotsBox.classList.add('pin-shake');
+        pinEntry = '';
+        updatePinDots();
+      }
+    }
+
+    function lockApp() {
+      sessionStorage.removeItem('iservice_pro_unlocked');
+      pinEntry = '';
+      updatePinDots();
+      document.getElementById('pin-message').textContent = '';
+      document.getElementById('pin-lock-screen').classList.remove('hidden');
+    }
+
+    function saveNewPin() {
+      const input = document.getElementById('new-pin-input');
+      const val = (input.value || '').trim();
+      if (!/^\d{4}$/.test(val)) {
+        showToast('กรุณากรอกตัวเลข 4 หลักเท่านั้น');
+        return;
+      }
+      localStorage.setItem(PIN_STORAGE_KEY, val);
+      input.value = '';
+      showToast('เปลี่ยนรหัส PIN เป็น ' + val + ' เรียบร้อย');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const screen = document.getElementById('pin-lock-screen');
+      if (!screen || screen.classList.contains('hidden')) return;
+      if (e.key >= '0' && e.key <= '9') pinPress(e.key);
+      else if (e.key === 'Backspace') pinBackspace();
+      else if (e.key === 'Escape') pinClear();
+    });
+
+
+
+    // ADMIN / SHOP SETTINGS LOGIC
+    let pendingAdminLogoDataUrl = null;
+
+    function renderAdminIdentity() {
+      const nameEl = document.getElementById('header-shop-name');
+      if (nameEl && appState.shopName) {
+        nameEl.textContent = appState.shopName;
+      }
+      const logoImg = document.getElementById('header-logo-img');
+      const profileSvg = document.getElementById('header-profile-svg');
+      if (logoImg && profileSvg) {
+        if (appState.shopLogo) {
+          logoImg.src = appState.shopLogo;
+          logoImg.classList.remove('hidden');
+          profileSvg.classList.add('hidden');
+        } else {
+          logoImg.src = '';
+          logoImg.classList.add('hidden');
+          profileSvg.classList.remove('hidden');
+        }
+      }
+    }
+
+    function openAdminModal() {
+      pendingAdminLogoDataUrl = appState.shopLogo || '';
+      document.getElementById('admin-shop-name').value = appState.shopName || '';
+      document.getElementById('admin-shop-address').value = appState.shopAddress || '';
+      document.getElementById('admin-shop-phone').value = appState.shopPhone || '';
+      updateAdminLogoPreview(pendingAdminLogoDataUrl);
+      const modal = document.getElementById('admin-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('admin-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function updateAdminLogoPreview(dataUrl) {
+      const img = document.getElementById('admin-logo-preview');
+      const ph = document.getElementById('admin-logo-placeholder');
+      if (!img || !ph) return;
+      if (dataUrl) {
+        img.src = dataUrl;
+        img.classList.remove('hidden');
+        ph.classList.add('hidden');
+      } else {
+        img.src = '';
+        img.classList.add('hidden');
+        ph.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        pendingAdminLogoDataUrl = String(e.target?.result || '');
+        updateAdminLogoPreview(pendingAdminLogoDataUrl);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function removeAdminLogo() {
+      pendingAdminLogoDataUrl = '';
+      updateAdminLogoPreview('');
+    }
+
+    function saveAdminSettings(e) {
+      e.preventDefault();
+      const newName = document.getElementById('admin-shop-name').value.trim();
+      if (!newName) {
+        showToast('กรุณากรอกชื่อร้าน');
+        return;
+      }
+      appState.shopName = newName;
+      appState.shopAddress = document.getElementById('admin-shop-address').value.trim();
+      appState.shopPhone = document.getElementById('admin-shop-phone').value.trim();
+      if (pendingAdminLogoDataUrl !== null) {
+        appState.shopLogo = pendingAdminLogoDataUrl;
+      }
+      saveAppState();
+      renderAdminIdentity();
+      closeAdminModal();
+      showToast('บันทึกข้อมูลร้านและโลโก้เรียบร้อย');
+    }
+
+    // LIVE WEATHER WIDGET (Open-Meteo API - No API Key required)
+    const WEATHER_CACHE_KEY = 'iservice_pro_weather_cache';
+    const LOEI_LAT = 17.4860;
+    const LOEI_LON = 101.7223;
+
+    function getWeatherInfoFromCode(code) {
+      if (code === 0) return { icon: '☀️', text: 'ท้องฟ้าแจ่มใส' };
+      if (code === 1 || code === 2) return { icon: '🌤️', text: 'มีเมฆบางส่วน' };
+      if (code === 3) return { icon: '☁️', text: 'มีเมฆมาก' };
+      if (code === 45 || code === 48) return { icon: '🌫️', text: 'มีหมอก' };
+      if (code >= 51 && code <= 57) return { icon: '🌦️', text: 'ฝนปรอยๆ' };
+      if (code >= 61 && code <= 67) return { icon: '🌧️', text: 'ฝนตก' };
+      if (code >= 80 && code <= 82) return { icon: '🌦️', text: 'ฝนซู่' };
+      if (code >= 95) return { icon: '⛈️', text: 'พายุฝนฟ้าคะนอง' };
+      return { icon: '🌡️', text: 'อากาศปกติ' };
+    }
+
+    function renderWeatherData(data, fromCache = false) {
+      if (!data) return;
+      const iconEl = document.getElementById('weather-icon');
+      const condEl = document.getElementById('weather-cond');
+      const tempEl = document.getElementById('weather-temp');
+      const windEl = document.getElementById('weather-wind');
+      const updEl = document.getElementById('weather-updated');
+      if (!iconEl || !condEl || !tempEl || !windEl || !updEl) return;
+
+      const info = getWeatherInfoFromCode(Number(data.weathercode));
+      iconEl.textContent = info.icon;
+      condEl.textContent = info.text;
+      tempEl.textContent = `${Math.round(Number(data.temperature))}°C`;
+      windEl.textContent = `ลม ${Math.round(Number(data.windspeed))} กม./ชม.`;
+      const timeStr = data.timeLabel || formatThaiDateTime(new Date());
+      updEl.textContent = fromCache
+        ? `ข้อมูลล่าสุด (${timeStr}) • ออฟไลน์`
+        : `อัปเดต ${timeStr} • แตะเพื่อรีเฟรช`;
+    }
+
+    async function fetchLiveWeather(manual = false) {
+      const condEl = document.getElementById('weather-cond');
+      if (manual && condEl) condEl.textContent = 'กำลังอัปเดต...';
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${LOEI_LAT}&longitude=${LOEI_LON}&current_weather=true&timezone=Asia%2FBangkok`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        const cw = json && json.current_weather;
+        if (!cw) throw new Error('No weather data');
+
+        const payload = {
+          temperature: cw.temperature,
+          windspeed: cw.windspeed,
+          weathercode: cw.weathercode,
+          timeLabel: new Date().toLocaleTimeString('th-TH', { hour: '2-digit', minute: '2-digit' }) + ' น.',
+        };
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(payload));
+        renderWeatherData(payload, false);
+        if (manual) showToast('อัปเดตสภาพอากาศเรียบร้อย');
+      } catch (err) {
+        try {
+          const cached = JSON.parse(localStorage.getItem(WEATHER_CACHE_KEY) || 'null');
+          if (cached) {
+            renderWeatherData(cached, true);
+            if (manual) showToast('ไม่สามารถเชื่อมต่อได้ แสดงข้อมูลล่าสุดที่บันทึกไว้');
+            return;
+          }
+        } catch (_) {}
+        if (condEl) condEl.textContent = 'ไม่มีอินเทอร์เน็ต';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      registerDynamicPwaManifest();
+      updateClock();
+      setInterval(updateClock, 30000);
+      applyThemeState();
+      renderDashboard();
+      tryAutoRecoverFromIndexedDBIfEmpty();
+      setInterval(() => saveDailyBackgroundBackup(false), 5 * 60 * 1000);
+      const initialTab = (appState.activeTab === 'history' || appState.activeTab === 'finance')
+        ? 'home'
+        : (appState.activeTab || 'home');
+      selectTab(initialTab);
+      fetchLiveWeather(false);
+      setInterval(() => fetchLiveWeather(false), 15 * 60 * 1000);
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden) {
+          lastRenderedDateKey = getTodayDateKey();
+          renderDashboard();
+          saveDailyBackgroundBackup(false);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
