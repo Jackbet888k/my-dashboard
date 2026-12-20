@@ -1,0 +1,11 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "iServicePro 27",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "iService Pro 27",
+  "start_url": "/",
+  "theme_color": "#ffffff"
+}
